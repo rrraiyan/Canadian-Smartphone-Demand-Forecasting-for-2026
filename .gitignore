@@ -15,3 +15,6 @@ desktop.ini
 # Internal docs
 DEPLOYMENT_CHECKLIST*
 catboost_info/
+
+# Virtual environment
+.venv/
