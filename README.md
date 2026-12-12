@@ -4,6 +4,12 @@ A machine learning forecasting system that predicts 2026 smartphone demand in Ca
 
 **[🚀 Live Dashboard](https://canadian-smartphone-demand-forecasting-for-2026-gbq7kezxhapaad.streamlit.app/)**
 
+The hosted app runs on Streamlit Community Cloud, which puts idle apps to sleep. If you see a "wake up" button, click it and wait for the app to restart.
+
+![2026 monthly forecast with confidence intervals for Apple, Samsung, Google and Motorola](business_impact_monthly_risk.png)
+
+*Monthly unit forecast per brand with confidence intervals, December 2025 (month 0) to November 2026 (month 11), produced by the backend notebook.*
+
 ---
 
 ## What It Does
@@ -61,11 +67,51 @@ Eight model types were evaluated for each brand independently: SARIMAX, XGBoost,
 
 ---
 
-## Local Setup
+## Run It Locally
+
+You need Python 3.12 and Git. No API keys or accounts are needed to run the dashboard: it loads the trained models saved in `outputs/`.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/rrraiyan/Canadian-Smartphone-Demand-Forecasting-for-2026.git
+cd Canadian-Smartphone-Demand-Forecasting-for-2026
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m streamlit run streamlit_app.py
+```
+
+**macOS / Linux**
 
 ```bash
 git clone https://github.com/rrraiyan/Canadian-Smartphone-Demand-Forecasting-for-2026.git
 cd Canadian-Smartphone-Demand-Forecasting-for-2026
-pip install -r requirements.txt
-streamlit run streamlit_app.py
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m streamlit run streamlit_app.py
 ```
+
+The dashboard opens at http://localhost:8501. On its first run Streamlit may ask for an email address in the terminal; press Enter to skip it. `requirements.txt` pins exact versions, including scikit-learn 1.7.2, the version the saved models were trained with. It also installs the libraries the backend notebook uses.
+
+## Smoke Test
+
+From the repo root, after the install step above:
+
+```powershell
+.venv\Scripts\python -m pytest -q      # Windows
+```
+
+```bash
+.venv/bin/python -m pytest -q         # macOS / Linux
+```
+
+The test loads the saved models, checks that every brand's forecast comes from its trained model and not from the fallback simulation, and runs the dashboard headless in the Baseline and Custom Scenario views (with the inflation slider moved) to check that no error is shown. The CI workflow in `.github/workflows/ci.yml` runs the same test on Windows, macOS and Linux.
+
+## Notes
+
+- The `.pkl` files are Python pickles (the ones in `outputs/` are written with dill). Loading a pickle can run code, so only load the files that come with this repo.
+- The backend notebook (`Backend Notebook.ipynb`) trains the models and writes the files the app loads. When the `*_results.pkl` files from a previous run are present, as they are in this repo, it reuses those trained models instead of retraining. It downloads fresh data from the internet each time it runs, so its forecasts can differ from the committed ones; the dashboard and the smoke test do not need it.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
