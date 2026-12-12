@@ -45,6 +45,7 @@ def load_ai_engine():
             '.',
             'outputs'
         ]
+        last_import_error = None
         
         for base_path in search_paths:
             core_path = os.path.join(base_path, 'app_core_data.pkl')
@@ -82,10 +83,15 @@ def load_ai_engine():
                     
                     return engine, config, core
                     
-                except ImportError:
+                except ImportError as e:
+                    last_import_error = e
                     continue
         
         # In case of failure, show error
+        if last_import_error is not None:
+            st.error(f"❌ Found the frozen state files but could not import them: {last_import_error!r}. "
+                     "Check that the packages in requirements.txt are installed.")
+            st.stop()
         st.error("❌ Could not find frozen state files. Run the notebook freeze cell first.")
         st.stop()
         
