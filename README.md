@@ -8,7 +8,7 @@ A machine learning forecasting system that predicts 2026 smartphone demand in Ca
 
 The hosted app runs on Streamlit Community Cloud, which puts idle apps to sleep. If you see a "wake up" button, click it and wait for the app to restart.
 
-![2026 monthly forecast with confidence intervals for Apple, Samsung, Google and Motorola](business_impact_monthly_risk.png)
+![2026 monthly forecast with confidence intervals for Apple, Samsung, Google and Motorola](images/business_impact_monthly_risk.png)
 
 *Monthly unit forecast per brand with confidence intervals, December 2025 (month 0) to November 2026 (month 11), produced by the backend notebook.*
 
@@ -108,6 +108,22 @@ From the repo root, after the install step above:
 ```
 
 The test loads the saved models, checks that every brand's forecast comes from its trained model and not from the fallback simulation, and runs the dashboard headless in the Baseline and Custom Scenario views (with the inflation slider moved) to check that no error is shown. The CI workflow in `.github/workflows/ci.yml` runs the same test on Windows, macOS and Linux.
+
+## Project Structure
+
+```
+streamlit_app.py           the dashboard
+utils.py                   feature engineering and forecast engine (the notebook copies it into outputs/)
+Backend Notebook.ipynb     data pipeline, model training and selection, 2026 forecasts
+outputs/                   frozen models and data the dashboard loads
+*_results.pkl              trained models per model type, reused by the notebook and the ensemble
+model_selection.pkl, final_production_models.pkl, forecasts_2026_detailed.pkl
+                           champion models, selections and forecasts from the last notebook run
+data/raw/                  Statistics Canada import exports (2011 to Oct 2025) and monthly brand market shares
+data/processed/            the validated monthly dataset and the final 2026 forecast table
+images/                    charts written by the notebook
+tests/test_smoke.py        smoke test
+```
 
 ## Notes
 
