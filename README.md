@@ -1,5 +1,7 @@
 # Canadian Smartphone Market Demand Forecast 2026
 
+[![CI](https://github.com/rrraiyan/Canadian-Smartphone-Demand-Forecasting-for-2026/actions/workflows/ci.yml/badge.svg)](https://github.com/rrraiyan/Canadian-Smartphone-Demand-Forecasting-for-2026/actions/workflows/ci.yml)
+
 A machine learning forecasting system that predicts 2026 smartphone demand in Canada across Apple, Samsung, Google, and Motorola. Built with an 8-model evaluation pipeline and deployed as an interactive web dashboard.
 
 **[🚀 Live Dashboard](https://canadian-smartphone-demand-forecasting-for-2026-gbq7kezxhapaad.streamlit.app/)**
