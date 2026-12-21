@@ -1,7 +1,7 @@
 """
 streamlit_app.py - Canadian Smartphone Market Forecast Dashboard
 Production-grade with 8 model support (SARIMAX, XGBoost, LightGBM, CatBoost, GP, Prophet×2, Ensemble)
-Enhanced with live AI inference, professional reporting, comprehensive model analytics, and business metrics
+Scenario forecasts recomputed by the trained models, with professional reporting, comprehensive model analytics, and business metrics
 """
 
 import streamlit as st
@@ -28,7 +28,7 @@ st.set_page_config(
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'outputs'))
 
 # ================================================================
-# LOAD AI ENGINE (Cached for Performance)
+# LOAD FORECAST ENGINE (Cached for Performance)
 # ================================================================
 
 @st.cache_resource
@@ -96,12 +96,12 @@ def load_ai_engine():
         st.stop()
         
     except Exception as e:
-        st.error(f"❌ Error loading AI engine: {str(e)}")
+        st.error(f"❌ Error loading forecast engine: {str(e)}")
         st.error("Make sure you've run the freeze cell in your notebook.")
         st.stop()
 
 # Load engine (happens once and cached)
-with st.spinner("🚀 Loading AI Engine..."):
+with st.spinner("🚀 Loading forecast engine..."):
     engine, config, core_data = load_ai_engine()
     brands = config['brands']
 
@@ -325,14 +325,14 @@ MODEL_INFO = {
 # ================================================================
 
 st.sidebar.title("🎛️ Forecast Controls")
-st.sidebar.markdown("Adjust parameters to regenerate forecast with live AI inference.")
+st.sidebar.markdown("Adjust parameters to regenerate the forecast with the trained models.")
 
 # Section 1: View Mode
 st.sidebar.subheader("📊 View Mode")
 view_mode = st.sidebar.radio(
     "Select Mode",
     options=["Baseline", "Custom Scenario"],
-    help="Baseline: View original forecast. Scenario: Adjust parameters and re-run AI inference."
+    help="Baseline: View original forecast. Scenario: Adjust parameters and re-run the trained models."
 )
 
 # Section 2: Economic Parameters (only if custom scenario)
@@ -406,12 +406,12 @@ if sarimax_brands:
         st.sidebar.caption(f"**SARIMAX Scalers:** {'✅ Loaded' if has_sarimax_scalers else '⚠️ Missing'}")
 
 # ================================================================
-# RUN AI INFERENCE (Live or Baseline)
+# RUN FORECAST (Live or Baseline)
 # ================================================================
 
 if view_mode == "Custom Scenario":
     # Show progress
-    with st.spinner("⚡ Running AI inference with custom parameters..."):
+    with st.spinner("⚡ Running the trained models on your scenario..."):
         # Step 1: Create feature scenario
         actual_cpi_override = cpi_adjustment if abs(cpi_adjustment) > 0.001 else None
         
@@ -450,7 +450,7 @@ else:
 # ================================================================
 
 st.title("📱 Canadian Smartphone Market 2026 Forecast")
-st.caption("**8-Model AI System:** SARIMAX • XGBoost • LightGBM • CatBoost • GP • Prophet×2 • Ensemble")
+st.caption("**8 model types:** SARIMAX • XGBoost • LightGBM • CatBoost • GP • Prophet×2 • Ensemble")
 
 if scenario_active:
     st.info(f"**Custom Scenario Active:** Inflation {cpi_adjustment:+.1%} • {sum(1 for b in actual_launch_overrides.values() if b) if actual_launch_overrides else 0} launch dates modified")
@@ -879,7 +879,7 @@ with tab3:
     st.subheader("🤖 Model Performance & Selection")
     
     st.markdown("""
-    This section provides detailed insights into the 8 AI models evaluated, 
+    This section provides detailed insights into the 8 model types evaluated, 
     their performance metrics, and why each model was selected for each brand.
     """)
     
@@ -1006,7 +1006,7 @@ with tab3:
             yaxis=dict(range=[0, 25])
         )
         
-        # Reference line for target MAPE at industry-acceptable threshold (15%)
+        # Reference line for the project's 15% MAPE target
         fig_mape.add_hline(
             y=15,
             line_dash="dash",
@@ -1159,7 +1159,7 @@ with tab4:
                 if brand in core_data['enhanced_metrics']:
                     metrics = core_data['enhanced_metrics'][brand]
                     
-                    # Industry-standard bias assessment (12-month horizon, consumer electronics)
+                    # Bias assessment (12-month horizon)
                     bias_val = metrics.get('bias', 0)
                     if abs(bias_val) < 8:
                         bias_status = "✅ Within Target"
@@ -1171,7 +1171,7 @@ with tab4:
                         bias_status = "⚠️ Review Needed"
                         bias_color = "orange"
                     
-                    # Industry-standard directional accuracy (trend prediction)
+                    # Directional accuracy (trend prediction)
                     dir_acc = metrics.get('directional_accuracy', 0) * 100
                     if dir_acc >= 80:
                         dir_status = "✅ Strong"
@@ -1209,9 +1209,8 @@ with tab4:
                 - **Bias**: Systematic over/underforecasting (±8% target for 12-month horizon)
                 - **Directional Accuracy**: % of periods where growth/decline direction was correct (80%+ is strong)
         
-                **Industry Context:** Consumer electronics with 12-month horizon typically shows ±5-15% bias. 
-                Values within ±8% indicate well-calibrated models. Directional accuracy above 80% demonstrates 
-                strong trend-capture capability, while above 70% is good. Above 60% is marginal but still provide value for inventory planning. Values below 60% suggest unreliable directional signals, which may require model refinement or additional features to capture market dynamics.
+                **How to read these:** Values within ±8% indicate well-calibrated models. Directional accuracy above 80% demonstrates 
+                strong trend-capture capability, while above 70% is good. Above 60% is marginal but still provides value for inventory planning. Values below 60% suggest unreliable directional signals, which may require model refinement or additional features to capture market dynamics.
                 """)
         
         # ============================================================
@@ -1275,7 +1274,7 @@ with tab4:
                 **Interpretation:**
                 - **Positive advantage**: ML models outperform simple baseline methods
                 - **Negative advantage**: Baseline methods are more accurate (suggests overfitting or insufficient data)
-                - **Industry benchmark**: 10-30% improvement over SPLY is typical for ML in consumer electronics
+                - **SPLY**: same period last year, the benchmark every model has to beat
                 """)
         
         # ============================================================
@@ -1320,7 +1319,7 @@ with tab4:
                     - **Overstock Risk**: Units potentially unsold if demand hits lower bound (excess inventory cost)
                     - **Stockout Risk**: Additional units needed if demand hits upper bound (lost sales opportunity)
                     - **Recommended Safety Stock**: Optimal buffer balancing both risks
-                    - **Buffer %**: Safety stock as % of forecast (typical range: 10-20% for consumer electronics)
+                    - **Buffer %**: Safety stock as % of the annual forecast
                     
                     **Note:** These represent 80% confidence intervals. Actual results may fall outside bounds.
                     """)

@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/rrraiyan/Canadian-Smartphone-Demand-Forecasting-for-2026/actions/workflows/ci.yml/badge.svg)](https://github.com/rrraiyan/Canadian-Smartphone-Demand-Forecasting-for-2026/actions/workflows/ci.yml)
 
-A machine learning forecasting system that predicts 2026 smartphone demand in Canada across Apple, Samsung, Google, and Motorola. Built with an 8-model evaluation pipeline and deployed as an interactive web dashboard.
+A forecasting system that predicts monthly 2026 smartphone demand in Canada for Apple, Samsung, Google and Motorola. Each brand's model is chosen from nine candidates on a 12-month holdout, where the champions for Apple, Samsung and Google beat a same-month-last-year forecast by up to 15%. The forecasts are served in an interactive Streamlit dashboard.
 
-**[🚀 Live Dashboard](https://canadian-smartphone-demand-forecasting-for-2026-gbq7kezxhapaad.streamlit.app/)**
+**[Live dashboard](https://canadian-smartphone-demand-forecasting-for-2026-gbq7kezxhapaad.streamlit.app/)**
 
 The hosted app runs on Streamlit Community Cloud, which puts idle apps to sleep. If you see a "wake up" button, click it and wait for the app to restart.
 
@@ -16,34 +16,42 @@ The hosted app runs on Streamlit Community Cloud, which puts idle apps to sleep.
 
 ## What It Does
 
-The dashboard forecasts monthly smartphone unit demand for all four major Canadian brands across 2026. Users can view baseline AI forecasts, run custom scenarios by adjusting inflation rates and product launch calendars, and explore model performance, business risk metrics, and operational recommendations — all powered by live AI inference.
+The interactive dashboard forecasts monthly smartphone unit demand for the four largest brands in Canada across 2026. Switch from the baseline forecast to a custom scenario, move the inflation slider or change each brand's launch months, and the trained models recompute all twelve months on the spot. Five tabs cover the forecast, a per-brand breakdown with confidence intervals, model performance and selection, business insights such as inventory buffers, and the methodology. Forecasts export to CSV or an Excel report.
 
 ---
 
 ## Methodology
 
 **Data Collection**
-Monthly smartphone import volumes were sourced from Statistics Canada under HS codes 8517.12 and 8517.13, covering January 2011 through November 2025. A one-month supply chain lag was applied to convert import data into estimated retail sales. Google Trends data was also taken, Granger causality validated and incorporated with import data (with a statistically derived 1-month lag) to gain better seasonality signal. Finally, brand-level market share splits were applied using StatCounter monthly reports. Annual totals were cross-validated against SellCell industry figures using calibration.
+Monthly smartphone import volumes were sourced from Statistics Canada under HS codes 8517.12 and 8517.13, covering January 2011 through October 2025. The models train on a committed snapshot of the processed data (February 2011 to November 2025, 178 months), so every run sees the same numbers. A one-month supply chain lag was applied to convert import data into estimated retail sales. Google Trends search interest was blended in where Granger causality tests confirmed it leads sales, with a statistically derived 1-month lag, to sharpen the seasonal signal. Finally, brand-level market share splits were applied using StatCounter monthly reports. Annual totals were cross-validated against SellCell industry figures using calibration.
 
 **Feature Engineering**
-Each model was trained on a feature set including lagged sales values (1-month, 12-month), moving averages (3-month, 6-month), CPI inflation from the Bank of Canada and OECD projections, product launch indicators by brand, and seasonal flags for holiday season, back-to-school, and Black Friday periods. Google Trends search interest was incorporated where Granger causality testing confirmed predictive significance.
+Each model was trained on a feature set including lagged sales values (1-month, 12-month), moving averages (3-month, 12-month) computed from past months only, CPI from the Bank of Canada (projected forward for 2026 from its recent trend), product launch indicators by brand, and seasonal flags for holiday season, back-to-school, and Black Friday periods.
 
 **Model Training & Selection**
-Eight model types were evaluated for each brand independently: SARIMAX, XGBoost, LightGBM, CatBoost, Gaussian Process, Prophet (multivariate), Prophet (univariate), and a Caruana-weighted Ensemble of all seven. Each model was tuned using Optuna with TPE sampling over 50–100 trials. Validation used 5-fold walk-forward cross-validation to respect time ordering, followed by a final holdout evaluation on the last 12 months of data. Champion models were selected using a weighted score: 60% holdout MAPE, 25% CV MAPE, 15% R².
+Nine candidates were evaluated for each brand independently: SARIMAX, XGBoost, LightGBM, CatBoost, Gaussian Process, Prophet (multivariate), Prophet (univariate), a Caruana-weighted ensemble of the seven, and a seasonal naive baseline (the same month last year). Each trained model was tuned with Optuna (TPE sampler, 50 to 100 trials) on 5-fold walk-forward cross-validation, then scored on a holdout of the last 12 months (December 2024 to November 2025). Cross-validation and holdout forecasts are made recursively, with each month's prediction feeding the next month's lags, exactly as the 2026 forecast is made. Statistical tests that shape model settings use only months before the holdout. Champion models were selected using a weighted score: 60% holdout MAPE, 25% CV MAPE, 15% R². Each champion is then re-tuned on all data, including the holdout year, with the same search before forecasting 2026.
 
 **Forecast Generation**
-2026 forecasts are generated iteratively — each month's prediction feeds into the next as a lagged feature, simulating real-world recursive forecasting. All models were trained on log-transformed targets and predictions are inverse-transformed back to unit scale.
+2026 forecasts are generated recursively: each month's prediction feeds into the next as a lagged feature. All models were trained on log-transformed targets and predictions are inverse-transformed back to unit scale.
 
 ---
 
 ## Model Performance
 
-| Brand | Model | Holdout MAPE | Bias |
-|-------|-------|-------------|------|
-| Apple | GP | 15.34% | +5.93% |
-| Samsung | GP | 17.19% | +7.48% |
-| Google | GP | 20.41% | -5.39% |
-| Motorola | GP | 15.43% | +0.37% |
+Holdout year, December 2024 to November 2025 (positive bias means the model forecast too high):
+
+| Brand | Champion | Holdout MAPE | CV MAPE | Bias | Seasonal naive MAPE | 2026 forecast (units) |
+|-------|----------|-------------|---------|------|---------------------|-----------------------|
+| Apple | XGBoost | 15.61% | 17.78% | -5.42% | 15.79% | 7,572,654 |
+| Samsung | Gaussian Process | 16.59% | 16.53% | +2.19% | 18.36% | 3,321,582 |
+| Google | SARIMAX | 25.82% | 23.09% | +17.88% | 30.27% | 1,800,761 |
+| Motorola | LightGBM | 17.09% | 18.29% | -1.78% | 16.82% | 207,938 |
+
+Google is the fastest-moving brand: its annual units rose from 462,000 to 798,000 and then to 1.22 million over the last three years (December to November), so its history offers the least stable pattern and its holdout error is the highest. Its champion still beats the same-month-last-year forecast by 15%. Samsung's and Apple's champions beat it by 10% and 1%. Motorola's is within 2% of it on the holdout and clearly ahead in cross-validation (18.29% against 24.67% MAPE).
+
+### What's new in this version
+
+This release refines the pipeline. The moving-average features are strictly lagged, a seasonal naive baseline joins as the ninth candidate, cross-validation and holdout scoring follow the same recursive method as the 2026 forecast, and every result reproduces from a committed data snapshot. The champions and forecasts above come from a full retrain with these refinements and replace the earlier release's Gaussian Process selections.
 
 ---
 
@@ -53,8 +61,8 @@ Eight model types were evaluated for each brand independently: SARIMAX, XGBoost,
 |--------|-------|
 | Statistics Canada | Monthly smartphone import volumes (HS 8517.12 / 8517.13) |
 | StatCounter | Canadian brand-level market share (monthly) |
-| SellCell | Annual sales figures for calibration (2011–2025) |
-| Bank of Canada / OECD | Historical and projected CPI |
+| SellCell | Annual sales figures for calibration (2011 to 2025) |
+| Bank of Canada | Historical CPI |
 | Google Trends | Brand search interest (Granger-validated) |
 
 ---
@@ -128,7 +136,7 @@ tests/test_smoke.py        smoke test
 ## Notes
 
 - The `.pkl` files are Python pickles (the ones in `outputs/` are written with dill). Loading a pickle can run code, so only load the files that come with this repo.
-- The backend notebook (`Backend Notebook.ipynb`) trains the models and writes the files the app loads. When the `*_results.pkl` files from a previous run are present, as they are in this repo, it reuses those trained models instead of retraining. It downloads fresh data from the internet each time it runs, so its forecasts can differ from the committed ones; the dashboard and the smoke test do not need it.
+- The backend notebook (`Backend Notebook.ipynb`) trains the models and writes the files the app loads. When the `*_results.pkl` files from a previous run are present, as they are in this repo, it reuses those trained models instead of retraining. By default it trains on the committed data snapshot. Setting `REFRESH_DATA = True` in its first cell re-downloads every source and rebuilds the snapshot, which changes the results. A full run from scratch took 5 h 47 min on a 16-core Windows PC. The dashboard and the smoke test do not need the notebook.
 
 ## License
 

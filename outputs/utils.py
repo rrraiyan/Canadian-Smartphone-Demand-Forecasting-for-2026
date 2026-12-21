@@ -289,7 +289,9 @@ class ForecastEngine:
                 
                 elif model_type == 'Ensemble':
                     f = self._forecast_ensemble_live(brand, model, params, df_future)
-                
+                elif model_type == 'Seasonal-Naive':
+                    f = self._forecast_seasonal_naive(brand, df_future)
+
                 else:
                     # Unknown model type - fallback
                     f = self._forecast_simulation(brand, df_future, launch_overrides)
@@ -310,7 +312,7 @@ class ForecastEngine:
     # MODEL-SPECIFIC INFERENCE METHODS
     # ================================================================
     
-    def _forecast_ml(self, brand, model, params, df_future):
+    def _forecast_ml(self, brand, model, params, df_future, scaler=None):
         """
         XGBoost/LightGBM iterative forecast with full log-scaling pipeline
         
@@ -323,8 +325,9 @@ class ForecastEngine:
         Uses recursive approach where each prediction feeds into next timestep
         """
         feature_cols = params.get('feature_cols', [])
+        scaler = self.production_scalers[brand] if scaler is None else scaler
         forecast_values = []
-        
+
         for i in range(len(df_future)):
             # Build features (real units)
             features = self.feature_engineer.build_ml_features_iterative(
@@ -336,8 +339,7 @@ class ForecastEngine:
             # ========================================================
             # Scale features (matching training pipeline)
             # ========================================================
-            if brand in self.production_scalers:
-                X_row = self.production_scalers[brand].transform(X_row)
+            X_row = scaler.transform(X_row)
             
             # Model predicts in log-space
             pred_log = model.predict(X_row)[0]
@@ -357,7 +359,7 @@ class ForecastEngine:
             'confidence_intervals': False
         }
     
-    def _forecast_catboost(self, brand, model, params, df_future):
+    def _forecast_catboost(self, brand, model, params, df_future, scaler=None):
         """
         CatBoost iterative forecast with numeric-only scaling
         
@@ -372,7 +374,8 @@ class ForecastEngine:
         feature_cols = params.get('feature_cols', [])
         cat_features = params.get('cat_features', [])
         numeric_cols = params.get('numeric_cols', [c for c in feature_cols if c not in cat_features])
-        
+        scaler = self.production_scalers[brand] if scaler is None else scaler
+
         forecast_values = []
         
         for i in range(len(df_future)):
@@ -387,9 +390,7 @@ class ForecastEngine:
             # ========================================================
             # Scale ONLY numeric columns 
             # ========================================================
-            if brand in self.production_scalers and numeric_cols:
-                scaler = self.production_scalers[brand]
-                X_row[numeric_cols] = scaler.transform(X_row[numeric_cols])
+            X_row[numeric_cols] = scaler.transform(X_row[numeric_cols])
             
             # Ensure categorical columns are properly typed (int, not category)
             for cat_col in cat_features:
@@ -414,7 +415,7 @@ class ForecastEngine:
             'confidence_intervals': False
         }
     
-    def _forecast_gp(self, brand, model, params, df_future):
+    def _forecast_gp(self, brand, model, params, df_future, scalers=None):
         """
         Gaussian Process iterative forecast with double-scaling pipeline
         
@@ -429,15 +430,9 @@ class ForecastEngine:
         """
         feature_cols = params.get('feature_cols', [])
         
-        # Check for scalers
-        if brand not in self.production_scalers:
-            raise RuntimeError(
-                f"GP model selected for {brand} but scalers not available. "
-                f"Falling back to simulation."
-            )
-        
-        scaler_X = self.production_scalers[brand]['X_scaler']
-        scaler_y = self.production_scalers[brand]['y_scaler']
+        scalers = self.production_scalers[brand] if scalers is None else scalers
+        scaler_X = scalers['X_scaler']
+        scaler_y = scalers['y_scaler']
         
         forecast_values = []
         stds = []
@@ -502,8 +497,9 @@ class ForecastEngine:
                 if reg in df_future.columns:
                     future[reg] = df_future[reg].values
         
+        np.random.seed(42)  # Prophet samples its uncertainty bands; same seed as the notebook
         fcst = model.predict(future)
-        
+
         # Prophet predictions are in log-space - inverse transform
         forecast_real = np.expm1(fcst['yhat'].values)
         lower_real = np.expm1(fcst['yhat_lower'].values)
@@ -516,7 +512,7 @@ class ForecastEngine:
             'confidence_intervals': True
         }
     
-    def _forecast_sarimax(self, brand, model, params, df_future):
+    def _forecast_sarimax(self, brand, model, params, df_future, scaler=None):
         """
         SARIMAX forecast with scaled exog + inverse log-transform
         
@@ -532,14 +528,11 @@ class ForecastEngine:
         # =============================================================
         # Scale exog variables 
         # =============================================================
+        scaler = self.production_scalers.get(brand) if scaler is None else scaler
         if exog_cols:
-            if brand in self.production_scalers and self.production_scalers[brand] is not None:
-                X_raw = df_future[exog_cols].values
-                X = self.production_scalers[brand].transform(X_raw)
-            else:
-                # Fallback: unscaled (will reduce accuracy)
-                X = df_future[exog_cols].values
-                print(f"⚠️ SARIMAX {brand}: Using unscaled exog (scaler missing)")
+            if scaler is None:
+                raise RuntimeError(f"SARIMAX {brand} has exog variables but no fitted scaler")
+            X = scaler.transform(df_future[exog_cols].values)
         else:
             X = None
         
@@ -547,12 +540,13 @@ class ForecastEngine:
         res = model.get_forecast(steps=len(df_future), exog=X)
         
         # SARIMAX predictions are in log-space - inverse transform
-        forecast_log = res.predicted_mean.values
-        conf_int_log = res.conf_int(alpha=0.2)  # 80% CI
+        # np.asarray: statsmodels returns arrays when the model was fit on arrays, pandas objects otherwise
+        forecast_log = np.asarray(res.predicted_mean)
+        conf_int_log = np.asarray(res.conf_int(alpha=0.2))  # 80% CI
         
         forecast_real = np.expm1(forecast_log)
-        lower_real = np.expm1(conf_int_log.iloc[:, 0].values)
-        upper_real = np.expm1(conf_int_log.iloc[:, 1].values)
+        lower_real = np.expm1(conf_int_log[:, 0])
+        upper_real = np.expm1(conf_int_log[:, 1])
         
         return {
             'forecast': np.maximum(0, forecast_real),
@@ -578,83 +572,37 @@ class ForecastEngine:
         
         Supports: SARIMAX, XGBoost, LightGBM, CatBoost, GP, Prophet×2
         """
-        # Get weights
-        weights = params.get('weights', {})
-        if not weights and hasattr(model, 'weights_'):
-            weights = model.weights_
-        if not weights:
-            # Fallback: equal weights for available models
-            weights = {
-                'SARIMAX': 0.2,
-                'XGBoost': 0.2,
-                'LightGBM': 0.2,
-                'Prophet-Multi': 0.2,
-                'Prophet-Uni': 0.2
-            }
-        
+        weights = params['weights']
+        base_models = model['base_models']
+        base_params = params['base_params']
+        base_scalers = self.production_scalers[brand]
+
         preds_log = np.zeros(len(df_future))  # Accumulate in LOG-SPACE
         total_weight = 0
-        
-        # Map model names to cache files
-        file_map = {
-            'SARIMAX': 'sarimax_results.pkl',
-            'XGBoost': 'xgboost_results.pkl',
-            'LightGBM': 'lightgbm_results.pkl',
-            'CatBoost': 'catboost_results.pkl',
-            'GP': 'gp_results.pkl',
-            'Prophet-Multi': 'prophet_results.pkl',
-            'Prophet-Uni': 'prophet_uni_results.pkl'
-        }
-        
-        # Run each sub-model
+
         for model_name, weight in weights.items():
-            if weight < 0.01:  # Skip negligible weights
+            if weight <= 0:
                 continue
-            
-            fname = file_map.get(model_name)
-            if not fname:
-                continue
-            
-            try:
-                # Load sub-model (cached for performance)
-                sub_model_data = self._load_cached_model_file(fname)
-                
-                if brand not in sub_model_data['trained_models']:
-                    continue
-                
-                sub_model = sub_model_data['trained_models'][brand]
-                sub_params = sub_model_data.get('best_params', {}).get(brand, {})
-                
-                # Get predictions in REAL space
-                if 'Prophet' in model_name:
-                    res = self._forecast_prophet(brand, sub_model, sub_params,
-                                                 df_future, model_name)
-                elif model_name == 'SARIMAX':
-                    res = self._forecast_sarimax(brand, sub_model, sub_params,
-                                                 df_future)
-                elif model_name == 'CatBoost':
-                    res = self._forecast_catboost(brand, sub_model, sub_params,
-                                                  df_future)
-                elif model_name == 'GP':
-                    if brand in self.production_scalers:
-                        res = self._forecast_gp(brand, sub_model, sub_params,
-                                               df_future)
-                    else:
-                        continue  # Skip GP if no scalers
-                else:  # XGBoost, LightGBM
-                    res = self._forecast_ml(brand, sub_model, sub_params, df_future)
-                
-                # Convert BACK to log-space for averaging 
-                pred_real = res['forecast']
-                pred_log = np.log1p(pred_real)
-                
-                preds_log += pred_log * weight
-                total_weight += weight
-            
-            except Exception as e:
-                print(f"⚠️ Ensemble sub-model {model_name} failed: {e}")
-                continue
-        
+            sub_model, sub_params, sub_scaler = base_models[model_name], base_params[model_name], base_scalers[model_name]
+
+            # Get predictions in REAL space
+            if 'Prophet' in model_name:
+                res = self._forecast_prophet(brand, sub_model, sub_params, df_future, model_name)
+            elif model_name == 'SARIMAX':
+                res = self._forecast_sarimax(brand, sub_model, sub_params, df_future, sub_scaler)
+            elif model_name == 'CatBoost':
+                res = self._forecast_catboost(brand, sub_model, sub_params, df_future, sub_scaler)
+            elif model_name == 'GP':
+                res = self._forecast_gp(brand, sub_model, sub_params, df_future, sub_scaler)
+            elif model_name in ('XGBoost', 'LightGBM'):
+                res = self._forecast_ml(brand, sub_model, sub_params, df_future, sub_scaler)
+            else:
+                raise ValueError(f"Unknown ensemble base model: {model_name}")
+
+            # Convert BACK to log-space for averaging
+            preds_log += np.log1p(res['forecast']) * weight
+            total_weight += weight
+
         if total_weight == 0:
             raise ValueError(f"All ensemble sub-models failed for {brand}")
         
@@ -673,6 +621,17 @@ class ForecastEngine:
             'ensemble_weight_used': total_weight
         }
     
+    def _forecast_seasonal_naive(self, brand, df_future):
+        """Same month last year: the last 12 months of history, month for month"""
+        hist = self.df_historical[f'{brand}_units'].values.astype(float)
+        last_year = np.array([hist[-12 + (i % 12)] for i in range(len(df_future))])
+        return {
+            'forecast': last_year,
+            'lower_bound': last_year * 0.85,
+            'upper_bound': last_year * 1.15,
+            'confidence_intervals': False
+        }
+
     @lru_cache(maxsize=10)
     def _load_cached_model_file(self, filename):
         """
