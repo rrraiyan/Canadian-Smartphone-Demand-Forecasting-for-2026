@@ -91,7 +91,7 @@ py -3.12 -m venv .venv
 .venv\Scripts\python -m streamlit run streamlit_app.py
 ```
 
-**macOS / Linux**
+**macOS / Linux** (on macOS, run `brew install libomp` first; XGBoost and LightGBM need it)
 
 ```bash
 git clone https://github.com/rrraiyan/Canadian-Smartphone-Demand-Forecasting-for-2026.git
