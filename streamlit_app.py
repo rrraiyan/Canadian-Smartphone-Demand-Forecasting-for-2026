@@ -660,7 +660,7 @@ with tab1:
         )
     )
     
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
     
     # Summary table below chart
     st.markdown("---")
@@ -700,7 +700,7 @@ with tab1:
     
     st.dataframe(
         df_summary,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
@@ -770,7 +770,7 @@ with tab2:
                 margin=dict(l=0, r=0, t=10, b=0)
             )
             
-            st.plotly_chart(fig_brand, use_container_width=True)
+            st.plotly_chart(fig_brand, width="stretch")
 
     # ============================================================
     # DETAILED FORECAST BREAKDOWN 
@@ -827,7 +827,7 @@ with tab2:
         # Display table
         st.dataframe(
             df_detail,
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
             column_config={
                 "Month": st.column_config.TextColumn("Month", width="medium"),
@@ -867,7 +867,7 @@ with tab2:
         
         st.dataframe(
             df_monthly,
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -963,7 +963,7 @@ with tab3:
     
     st.dataframe(
         df_perf[['Brand', 'Selected Model', 'Holdout MAPE', 'CV MAPE', 'R² Score']],
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
     
@@ -1015,7 +1015,7 @@ with tab3:
             annotation_position="right"
         )
         
-        st.plotly_chart(fig_mape, use_container_width=True)
+        st.plotly_chart(fig_mape, width="stretch")
     
     with col_insight:
         st.markdown("**Performance Insights:**")
@@ -1199,7 +1199,7 @@ with tab4:
                 df_enhanced = pd.DataFrame(enhanced_data)
                 st.dataframe(
                     df_enhanced[['Brand', 'MAPE', 'Bias', 'Bias Assessment', 'Dir. Accuracy', 'Dir. Assessment']],
-                    use_container_width=True,
+                    width="stretch",
                     hide_index=True
                 )
                 
@@ -1241,7 +1241,7 @@ with tab4:
             
             if baseline_data:
                 df_baseline = pd.DataFrame(baseline_data)
-                st.dataframe(df_baseline, use_container_width=True, hide_index=True)
+                st.dataframe(df_baseline, width="stretch", hide_index=True)
                 
                 # Overall summary if available
                 if 'overall' in core_data['baseline_comparison']:
@@ -1312,7 +1312,7 @@ with tab4:
                 
                 if impact_data:
                     df_impact = pd.DataFrame(impact_data)
-                    st.dataframe(df_impact, use_container_width=True, hide_index=True)
+                    st.dataframe(df_impact, width="stretch", hide_index=True)
                     
                     st.caption("""
                     **Risk Metrics:**
@@ -1321,7 +1321,7 @@ with tab4:
                     - **Recommended Safety Stock**: Optimal buffer balancing both risks
                     - **Buffer %**: Safety stock as % of the annual forecast
                     
-                    **Note:** These represent 80% confidence intervals. Actual results may fall outside bounds.
+                    **Note:** The bounds are 80% model intervals for Samsung and Google and a fixed ±15% range for Apple and Motorola. Actual results may fall outside them.
                     """)
                 
                 # Portfolio summary
@@ -1603,7 +1603,7 @@ with tab5:
         })
     
     df_champs = pd.DataFrame(champ_data)
-    st.dataframe(df_champs, use_container_width=True, hide_index=True)
+    st.dataframe(df_champs, width="stretch", hide_index=True)
     
     # ============================================================
     # TECHNICAL DETAILS

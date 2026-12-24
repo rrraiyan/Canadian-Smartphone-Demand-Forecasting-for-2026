@@ -8,15 +8,15 @@ A forecasting system that predicts monthly 2026 smartphone demand in Canada for 
 
 The hosted app runs on Streamlit Community Cloud, which puts idle apps to sleep. If you see a "wake up" button, click it and wait for the app to restart.
 
-![2026 monthly forecast with confidence intervals for Apple, Samsung, Google and Motorola](images/business_impact_monthly_risk.png)
+![2026 monthly forecast with uncertainty ranges for Apple, Samsung, Google and Motorola](images/business_impact_monthly_risk.png)
 
-*Monthly unit forecast per brand with confidence intervals, December 2025 (month 0) to November 2026 (month 11), produced by the backend notebook.*
+*Monthly unit forecast per brand with its uncertainty range, December 2025 (month 0) to November 2026 (month 11), produced by the backend notebook. Samsung (Gaussian Process) and Google (SARIMAX) show 80% intervals from the model; Apple (XGBoost) and Motorola (LightGBM) show a fixed ±15% range, because tree models give no interval of their own.*
 
 ---
 
 ## What It Does
 
-The interactive dashboard forecasts monthly smartphone unit demand for the four largest brands in Canada across 2026. Switch from the baseline forecast to a custom scenario, move the inflation slider or change each brand's launch months, and the trained models recompute all twelve months on the spot. Five tabs cover the forecast, a per-brand breakdown with confidence intervals, model performance and selection, business insights such as inventory buffers, and the methodology. Forecasts export to CSV or an Excel report.
+The interactive dashboard forecasts monthly smartphone unit demand for the four largest brands in Canada across 2026. Switch from the baseline forecast to a custom scenario, move the inflation slider or change each brand's launch months, and the trained models recompute all twelve months on the spot. Five tabs cover the forecast, a per-brand breakdown with uncertainty ranges, model performance and selection, business insights such as inventory buffers, and the methodology. Forecasts export to CSV or an Excel report.
 
 ---
 
@@ -40,7 +40,7 @@ Nine candidates were evaluated for each brand independently: SARIMAX, XGBoost, L
 
 Holdout year, December 2024 to November 2025 (positive bias means the model forecast too high):
 
-| Brand | Champion | Holdout MAPE | CV MAPE | Bias | Seasonal naive MAPE | 2026 forecast (units) |
+| Brand | Champion | Holdout MAPE | CV MAPE | Bias | Seasonal naive MAPE | Forecast, Dec 2025 to Nov 2026 (units) |
 |-------|----------|-------------|---------|------|---------------------|-----------------------|
 | Apple | XGBoost | 15.61% | 17.78% | -5.42% | 15.79% | 7,572,654 |
 | Samsung | Gaussian Process | 16.59% | 16.53% | +2.19% | 18.36% | 3,321,582 |
@@ -90,6 +90,8 @@ py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m streamlit run streamlit_app.py
 ```
+
+`py` is the Python launcher that comes with the [python.org installer](https://www.python.org/downloads/windows/). If PowerShell says `py` is not recognized, install Python 3.12 from there, or replace `py -3.12` with the full path to your Python 3.12 `python.exe`.
 
 **macOS / Linux** (on macOS, run `brew install libomp` first; XGBoost and LightGBM need it)
 
