@@ -2,21 +2,37 @@
 
 [![CI](https://github.com/rrraiyan/Canadian-Smartphone-Demand-Forecasting-for-2026/actions/workflows/ci.yml/badge.svg)](https://github.com/rrraiyan/Canadian-Smartphone-Demand-Forecasting-for-2026/actions/workflows/ci.yml)
 
-A forecasting system that predicts monthly 2026 smartphone demand in Canada for Apple, Samsung, Google and Motorola. Each brand's model is chosen from nine candidates on a 12-month holdout, where the champions for Apple, Samsung and Google beat a same-month-last-year forecast by up to 15%. The forecasts are served in an interactive Streamlit dashboard.
+A forecasting system that predicts monthly 2026 smartphone demand in Canada for Apple, Samsung, Google and Motorola. Each brand's model is chosen from nine candidates on a 12-month holdout, where the champions for Apple, Samsung and Google beat a same-month-last-year forecast by up to 15%. The forecasts are served in an interactive dashboard.
 
-**[Live dashboard](https://canadian-smartphone-demand-forecasting-for-2026-gbq7kezxhapaad.streamlit.app/)**
+[![The dashboard on a laptop and a phone, showing monthly phone sales and the 2026 forecast for Apple, Samsung, Google and Motorola](images/dashboard/dashboard.png)](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/)
 
-The hosted app runs on Streamlit Community Cloud, which puts idle apps to sleep. If you see a "wake up" button, click it and wait for the app to restart.
+**[Open the live dashboard](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/)** and see the forecast for each brand, month by month. It runs in the browser, with nothing to install.
+
+## The new dashboard
+
+The dashboard has a new design and more to work with. Click a page to open it.
+
+| [Scenarios](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#scenarios) | [Stock planner](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#planner) |
+|---|---|
+| [![Scenarios page with a price slider and launch months for each brand](images/dashboard/scenarios.png)](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#scenarios) | [![Stock planner page with market share, safety stock and monthly orders](images/dashboard/stock-planner.png)](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#planner) |
+| Move prices by up to 20% either way, pick any launch months, and see how each brand's model responds. | Enter a retailer's share of sales and the phones it already holds. Get monthly orders and safety stock. |
+
+| [Model comparison](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#models) | [How it was built](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#method) |
+|---|---|
+| [![Model comparison page with a chart and the errors of nine methods](images/dashboard/model-comparison.png)](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#models) | [![How it was built page with numbered steps and a chart of imports and sales](images/dashboard/how-it-was-built.png)](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#method) |
+| Compare nine methods for each brand, see what the winners add over repeating last year, and read a plain guide to each one. | Follow the project in 12 steps, from Canadian import records to the 2026 forecast. |
+
+Forecasts, scenarios and stock plans download as CSV files.
+
+The [first version](https://canadian-smartphone-demand-forecasting-for-2026-gbq7kezxhapaad.streamlit.app/), built in Streamlit, is still online. Streamlit Community Cloud puts idle apps to sleep, so if you see a "wake up" button, click it and wait for the app to restart.
+
+---
+
+## The 2026 Forecast
 
 ![2026 monthly forecast with uncertainty ranges for Apple, Samsung, Google and Motorola](images/business_impact_monthly_risk.png)
 
 *Monthly unit forecast per brand with its uncertainty range, December 2025 (month 0) to November 2026 (month 11), produced by the backend notebook. Samsung (Gaussian Process) and Google (SARIMAX) show 80% intervals from the model; Apple (XGBoost) and Motorola (LightGBM) show a fixed ±15% range, because tree models give no interval of their own.*
-
----
-
-## What It Does
-
-The interactive dashboard forecasts monthly smartphone unit demand for the four largest brands in Canada across 2026. Switch from the baseline forecast to a custom scenario, move the inflation slider or change each brand's launch months, and the trained models recompute all twelve months on the spot. Five tabs cover the forecast, a per-brand breakdown with uncertainty ranges, model performance and selection, business insights such as inventory buffers, and the methodology. Forecasts export to CSV or an Excel report.
 
 ---
 
@@ -71,7 +87,7 @@ This release refines the pipeline. The moving-average features are strictly lagg
 
 **Models:** Statsmodels (SARIMAX) · XGBoost · LightGBM · CatBoost · Scikit-learn (Gaussian Process) · Prophet · Ensemble
 
-**Dashboard:** Streamlit · Plotly
+**Dashboard:** HTML, CSS and JavaScript on GitHub Pages; first version in Streamlit and Plotly
 
 **Optimization:** Optuna · TPE Sampler
 
@@ -79,7 +95,7 @@ This release refines the pipeline. The moving-average features are strictly lagg
 
 ## Run It Locally
 
-You need Python 3.12 and Git. No API keys or accounts are needed to run the dashboard: it loads the trained models saved in `outputs/`.
+The live dashboard is a static site: open `docs/index.html` in a browser. The steps below run the first version, the Streamlit app. You need Python 3.12 and Git. No API keys or accounts are needed: it loads the trained models saved in `outputs/`.
 
 **Windows (PowerShell)**
 
@@ -122,7 +138,8 @@ The test loads the saved models, checks that every brand's forecast comes from i
 ## Project Structure
 
 ```
-streamlit_app.py           the dashboard
+docs/                      the live dashboard (static site for GitHub Pages)
+streamlit_app.py           the first version of the dashboard
 utils.py                   feature engineering and forecast engine (the notebook copies it into outputs/)
 Backend Notebook.ipynb     data pipeline, model training and selection, 2026 forecasts
 outputs/                   frozen models and data the dashboard loads
@@ -131,7 +148,7 @@ model_selection.pkl, final_production_models.pkl, forecasts_2026_detailed.pkl
                            champion models, selections and forecasts from the last notebook run
 data/raw/                  Statistics Canada import exports (2011 to Oct 2025) and monthly brand market shares
 data/processed/            the validated monthly dataset and the final 2026 forecast table
-images/                    charts written by the notebook
+images/                    charts written by the notebook, and dashboard pictures in dashboard/
 tests/test_smoke.py        smoke test
 ```
 

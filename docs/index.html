@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canadian smartphone demand, 2026</title>
+<meta name="description" content="A monthly forecast of phones sold in Canada for Apple, Samsung, Google and Motorola, with price and launch scenarios, a stock planner and a comparison of nine models.">
+<meta name="author" content="Raiyan Razi Rahman">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Canadian smartphone demand, 2026">
+<meta property="og:description" content="A monthly forecast for Apple, Samsung, Google and Motorola, with price and launch scenarios and a stock planner.">
+<meta property="og:url" content="https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/">
+<meta property="og:image" content="https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/preview.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Line chart of monthly phone sales in Canada for four brands, with the 2026 forecast dashed.">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%235B0F2B'/%3E%3Crect x='10' y='5' width='12' height='22' rx='3' fill='%23FFB800'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com"><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--band:#5B0F2B;--on:#FFF1EC;--on-soft:#EBC5C2;--mark:#FFB800;
+--page:#fff;--ink:#34101D;--soft:#6F4B58;--line:#EADFE1;--zone:#FBF4F4;--tip:#fff;
+--apple:#7A1F3D;--samsung:#DE6F98;--google:#C27C00;--motorola:#0F6A94;--ring:#C27C00;--track:#D9C6CB;
+--display:"Cabinet Grotesk","Arial Narrow",sans-serif;--text:"General Sans",Arial,sans-serif;
+--gut:max(clamp(18px,3.4vw,52px),calc((100vw - 1400px)/2));color-scheme:only light}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+body{background:var(--page);color:var(--ink);font:400 17px/1.5 var(--text);font-synthesis:none;-webkit-font-smoothing:antialiased}
+::selection{background:var(--apple);color:var(--page)}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:800;text-wrap:balance;overflow-wrap:break-word;margin:0}
+.js .view:not(.on){display:none}
+.view{scroll-margin-top:72px}h1:focus{outline:0}
+.top{position:sticky;top:0;z-index:5}
+.skip{position:absolute;left:-999px}.skip:focus{left:var(--gut);top:8px;z-index:9;background:var(--page);color:var(--ink);padding:10px 16px;border-radius:8px}
+.first{min-height:calc(100svh - 68px);display:flex;flex-direction:column}
+.band{background:var(--band);color:var(--on);padding:0 var(--gut)}
+header{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:0 36px;padding:10px 0}
+.name{font:700 18px/1.3 var(--display);white-space:nowrap}
+.old{grid-column:3;grid-row:1;position:relative;font-size:15px;font-weight:500;line-height:20px;color:var(--on);text-decoration:none;white-space:nowrap;border:1px solid var(--on-soft);border-radius:8px;padding:6px 12px}
+.old::after{content:"";position:absolute;inset:-6px}
+.old:hover{background:var(--on);color:var(--band)}
+.by{grid-column:4;grid-row:1;font-size:15px;color:var(--on-soft);padding:12px 0;white-space:nowrap}
+nav{display:flex;gap:0 26px;font-size:16px;font-weight:500}
+nav a{padding:12px 0;text-decoration:none;white-space:nowrap}nav a:hover{text-decoration:underline}
+nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:9px;text-decoration-color:var(--mark)}
+.short{display:none}
+.lead{padding:10px 0 20px}
+.lead h1{font-size:clamp(34px,4.2vw,58px);line-height:1;letter-spacing:-.03em}
+.tabs{min-height:68px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.tabs button{all:unset;box-sizing:border-box;cursor:pointer;padding:12px 16px 14px;border-radius:8px 8px 0 0;font-variant-numeric:tabular-nums;line-height:1.3;min-width:0}
+.tabs button:hover{background:color-mix(in srgb,var(--on) 12%,transparent)}
+.tabs button[aria-pressed=true]{background:var(--page);color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--on);outline-offset:-5px}
+.tabs button[aria-pressed=true]:focus-visible{outline-color:var(--ring)}
+.tabs b{display:block;font-weight:600;font-size:16px}
+.tabs span{font-size:15px}.tabs .c{float:right}
+.plot{flex:1;display:flex;flex-direction:column;padding:14px var(--gut) 16px;min-height:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;min-height:44px}
+.bar p{margin:0;color:var(--soft);font-size:16px}
+.seg{display:inline-flex;border:1px solid var(--soft);border-radius:8px;overflow:clip}
+.seg button{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 16px;font-weight:500;font-size:15px;line-height:1.4;white-space:nowrap}
+.seg button:hover{background:var(--zone)}
+.seg button[aria-pressed=true]{background:var(--band);color:var(--on)}
+.seg button:focus-visible{outline:3px solid var(--ring);outline-offset:-4px}
+.seg button:active,.foot button:active,.tabs button:active{opacity:.8}
+.chart{position:relative;flex:1;min-height:230px;max-height:640px;margin-top:8px}
+#line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;touch-action:pan-y;cursor:crosshair}
+#line text{font:500 14px var(--text);fill:var(--soft);font-variant-numeric:tabular-nums}
+#line .end text{fill:var(--ink);font-weight:600;font-size:15px}
+#tip{position:absolute;top:0;left:0;pointer-events:none;background:var(--tip);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 24px rgb(0 0 0/.12);padding:10px 14px 12px;font-size:15px;line-height:1.5;width:236px;font-variant-numeric:tabular-nums}
+#tip[hidden]{display:none}
+#tip b{display:block;font-weight:600}
+#tip div{display:flex;justify-content:space-between;gap:12px}
+#tip div span:first-child{display:flex;align-items:center;gap:8px;color:var(--soft)}
+#tip i{width:14px;height:3px;border-radius:2px;background:var(--c)}
+.what{padding:clamp(28px,3.4vw,48px) var(--gut) 0}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-top:28px;padding:20px 0 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ctrl label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:600;font-size:16px}
+.ctrl output{font-weight:400;color:var(--soft)}
+input[type=range]{appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--track)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--track)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--apple);border:4px solid var(--page);box-shadow:0 0 0 1px var(--soft)}
+input[type=range]::-moz-range-thumb{box-sizing:border-box;width:26px;height:26px;border-radius:50%;background:var(--apple);border:4px solid var(--page);box-shadow:0 0 0 1px var(--soft)}
+.ticks{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums;margin-top:-6px}
+.ticks span{width:44px;text-align:center}.ticks span:first-child{margin-left:-9px}.ticks span:last-child{margin-right:-9px}
+.hint{margin:10px 0 0;font-size:15px;color:var(--soft)}
+.sum{display:flex;align-items:end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+.sum p{margin:0;color:var(--soft);max-width:34ch}
+.sum b{display:block;font:800 34px/1.15 var(--display);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.reset{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 16px;font-weight:500;font-size:15px;line-height:1.4;border:1px solid var(--soft);border-radius:8px}
+.reset:hover{background:var(--zone)}.reset:active{opacity:.8}.reset:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.reset:disabled{opacity:.5;cursor:default;background:none}
+.key{display:flex;flex-wrap:wrap;gap:4px 24px;margin:18px 0 0;font-size:15px;color:var(--soft)}
+.key span{display:flex;align-items:center;gap:9px}.key svg{flex:none}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px;margin-top:24px}
+.four h3{font:800 22px/1.2 var(--display);letter-spacing:-.01em;margin:0;display:flex;justify-content:space-between;gap:16px;font-variant-numeric:tabular-nums}
+.four p{margin:2px 0 0;font-size:15px;color:var(--soft);min-height:3em;font-variant-numeric:tabular-nums}
+.four svg.w{display:block;width:100%;height:190px;overflow:visible;touch-action:pan-y;cursor:crosshair}
+.four text{font:500 13px var(--text);fill:var(--soft);font-variant-numeric:tabular-nums}
+.cal{display:grid;grid-template-columns:52px repeat(12,minmax(0,1fr));align-items:center;font-size:13px;color:var(--soft)}
+.cal button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;gap:5px;padding:4px 0 8px;border-radius:6px;font-size:13px;line-height:1.4}
+.cal button:hover{background:var(--zone)}.cal button:active{opacity:.7}
+.cal button:focus-visible{outline:3px solid var(--ring);outline-offset:-2px}
+.cal i{width:12px;height:20px;border-radius:3px;border:1.5px solid color-mix(in srgb,var(--soft) 55%,var(--page))}
+.cal button[aria-pressed=true]{color:var(--ink);font-weight:600}
+.cal button[aria-pressed=true] i{background:var(--c);border-color:var(--c)}
+.cal .s{display:none}
+.months{padding:clamp(48px,6vw,88px) var(--gut) 0}
+.top2{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px}
+h2,.top2 h1{font-size:clamp(28px,3vw,42px);line-height:1.08;letter-spacing:-.02em;max-width:22em}
+.top2 p{margin:8px 0 0;color:var(--soft)}
+.stage{position:relative;height:340px;margin-top:20px}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+#labels{position:absolute;inset:0;pointer-events:none;font-variant-numeric:tabular-nums}
+#labels div{position:absolute;transform:translateX(-50%);text-align:center;line-height:1.25;white-space:nowrap;font-size:14px;color:var(--soft)}
+#labels b{font-weight:600;font-size:15px;display:block;color:var(--ink)}
+#labels .left{transform:none;text-align:left}#labels .left b{font-size:18px}
+.foot{display:grid;grid-template-columns:repeat(4,auto) 1fr;gap:8px 28px;align-items:center;padding:12px 0 0;border-top:1px solid var(--line);margin-top:12px}
+.foot button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 0;font-size:15px;font-variant-numeric:tabular-nums}
+.foot button:hover b{text-decoration:underline;text-underline-offset:4px}
+.foot button:focus-visible{outline:3px solid var(--ring);outline-offset:4px}
+.foot b{font-weight:600}
+.ph{width:9px;height:15px;border-radius:2.5px;background:var(--c);flex:none}
+.foot p{margin:0;color:var(--soft);font-size:15px;display:flex;align-items:center;justify-content:flex-end;gap:9px}
+.plan{padding:clamp(28px,3.4vw,48px) var(--gut) 0}
+.set{display:grid;gap:20px}
+.set .f>span,.set .f>label{display:block;font-weight:600;font-size:16px;margin-bottom:8px}
+.set .f>p{margin:8px 0 0;font-size:15px;color:var(--soft)}
+#mb button{padding-inline:clamp(6px,2vw,16px)}
+.set .seg{display:flex}.set .seg button{flex:1;text-align:center;padding-inline:8px}
+.pct{display:flex;align-items:center;gap:20px}
+.pct input[type=range]{flex:1;min-width:0}
+.pct span{display:flex;align-items:center;gap:6px;border:1px solid var(--soft);border-radius:8px;padding-right:12px}
+.pct span:focus-within{outline:3px solid var(--ring);outline-offset:2px}
+.pct input[type=number]{font:500 16px var(--text);color:inherit;background:none;border:0;outline:0;width:64px;height:42px;padding:0 0 0 12px;appearance:textfield;font-variant-numeric:tabular-nums}
+.pct input::-webkit-inner-spin-button{appearance:none}
+.f p.err{color:var(--ink);font-weight:500}
+.plan .sum{align-self:center;align-items:start;flex-direction:column}
+.plan .sum p{max-width:46ch}.plan .sum b{font-size:clamp(26px,2.7vw,34px);margin-bottom:4px}
+.cols{position:relative;margin-top:24px}
+.cols svg{display:block;width:100%;height:300px;overflow:visible}
+.cols text{font:500 13px var(--text);fill:var(--soft);font-variant-numeric:tabular-nums}.cols .n{fill:var(--ink);font-weight:600;font-size:14px}
+.cols g.on rect.bg{fill:var(--zone)}
+.plan #pt{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.plan #pt th:first-child{width:128px;text-align:left}
+.plan #pt th,.plan #pt td{padding:8px 0;font-weight:400;color:var(--soft);text-align:center;border-top:1px solid var(--line)}
+.plan #pt thead th{border:0;padding-top:4px}.plan #pt tbody tr:last-child>*{color:var(--ink);font-weight:600}
+.models{padding:clamp(28px,3.4vw,48px) var(--gut) 0}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.duel svg.w{display:block;width:100%;height:372px;overflow:visible;touch-action:pan-y;cursor:crosshair;margin-top:16px}
+.duel svg.w:focus-visible{outline:3px solid var(--ring);outline-offset:4px}
+.duel svg.w text{font:500 13px var(--text);fill:var(--soft);font-variant-numeric:tabular-nums}
+.duel .key{margin:0}
+#mc{margin:0;min-height:3em;font-variant-numeric:tabular-nums}
+.duel table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;font-variant-numeric:tabular-nums}
+.duel th{font-weight:400;color:var(--soft);text-align:left;padding:0 0 8px}
+.duel th:first-child{width:43%}.duel th:last-child,.duel td:last-child{width:96px;text-align:right}
+.duel td{padding:0;border-top:1px solid var(--line);height:42px}
+.duel tbody tr{cursor:pointer}.duel tbody tr:hover{background:var(--zone)}
+.duel td button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:42px;display:flex;align-items:center;flex-wrap:wrap;column-gap:8px;line-height:1.25}
+.duel td button:focus-visible{outline:3px solid var(--ring);outline-offset:-3px}.duel td button:active{opacity:.7}
+.duel td button em{font-style:normal;font-size:14px;color:var(--soft);font-weight:400}
+.duel tr.on td{color:var(--ink);font-weight:600}.duel td{color:var(--soft)}.duel td button{color:var(--ink)}
+.eb{display:flex;align-items:center;gap:10px}.eb i{height:12px;min-width:2px;border-radius:0 3px 3px 0;background:var(--c);opacity:.35}
+tr.on .eb i{opacity:1}
+.duel .n{margin:12px 0 0;font-size:15px;color:var(--soft);max-width:62ch}
+#md{margin:4px 0 12px;color:var(--soft);font-size:16px;min-height:3em}
+.method{padding:clamp(28px,3.4vw,48px) var(--gut) 0}
+.method .top2 p{max-width:68ch}
+.sec{margin-top:clamp(44px,5vw,72px)}.sec h2{font-size:28px}.sec>p{margin:8px 0 0;color:var(--soft);max-width:68ch}
+.dds{margin-top:20px;border-bottom:1px solid var(--line)}
+.dd{border-top:1px solid var(--line)}
+.dd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:52px;padding:8px 4px 8px 0;font-weight:600;font-size:17px;line-height:1.35}
+.dd>summary::-webkit-details-marker{display:none}
+.dd>summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);margin-right:6px}
+.dd[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.dd>summary:hover{background:var(--zone)}.dd>summary:active{opacity:.8}.dd>summary:focus-visible{outline:3px solid var(--ring);outline-offset:-3px}
+.dd .in{padding:2px 0 22px}.dd .in>p{margin:0 0 10px;color:var(--soft);max-width:72ch}.dd .in>p:last-child{margin-bottom:0}
+.gd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 64px;margin:14px 0 0}
+.gd dt{font-weight:600;font-size:16px}.gd dd{margin:2px 0 0;color:var(--soft);font-size:16px;max-width:60ch}
+.scroll{overflow-x:auto;margin-top:16px}.scroll:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.tb{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+.tb th,.tb td{padding:11px 0 11px 20px;border-top:1px solid var(--line);text-align:right;font-weight:400;vertical-align:top;white-space:nowrap}
+.tb th:first-child{text-align:left;padding-left:0;font-weight:600}.tb thead th{border:0;color:var(--soft);font-weight:400;font-size:15px;vertical-align:bottom;padding-top:0}
+.tb thead th:first-child{font-weight:400}.tb tr.on>*{background:var(--zone)}.tb tr.all>*{font-weight:600}
+.tb small{display:block;font-size:14px;color:var(--soft)}
+.tb.words tbody small{display:none;font-weight:400;line-height:1.35}.tb.words td:last-child,.tb.words thead th:last-child{text-align:left;white-space:normal;color:var(--soft);padding-left:40px;width:46%}.tb.words thead th{white-space:normal}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.four .dd{border-bottom:1px solid var(--line);margin-top:10px}.four .dd>summary{font-size:16px}
+.four .dd p{min-height:0;font-size:16px;margin:0 0 10px}
+.own{display:flex;align-items:center;gap:12px}.own input{font:500 16px var(--text);color:inherit;background:none;border:1px solid var(--soft);border-radius:8px;width:150px;height:44px;padding:0 12px;appearance:textfield;font-variant-numeric:tabular-nums}
+.own input:focus-visible{outline:3px solid var(--ring);outline-offset:2px}.own input::-webkit-inner-spin-button{appearance:none}
+.part{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px clamp(40px,6vw,104px);margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.part h2{font-size:28px;grid-column:1/-1}
+.steps{margin:0;padding:0 0 0 38px}
+.steps>li{padding:20px 0 0 2px}.steps>li::marker{font:800 20px/1.25 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.steps h3,.side h3{font-weight:800;font-size:20px;line-height:1.25;letter-spacing:-.01em;margin:0}
+.steps p{margin:4px 0 0;color:var(--soft);max-width:62ch}
+.steps details>summary{cursor:pointer;display:inline-block;padding:10px 0;font-weight:500;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;list-style:none}
+.steps details>summary::-webkit-details-marker{display:none}.steps details>summary:hover{text-decoration-thickness:2px}.steps details>summary:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.steps details p{margin:0 0 8px}
+.side{padding-top:20px}.side>div+div{margin-top:36px}.side table{width:100%;border-collapse:collapse;margin-top:10px;font-size:16px}
+.side th,.side td{border-top:1px solid var(--line);padding:11px 0;text-align:left;vertical-align:top;font-weight:400;color:var(--soft);line-height:1.4}
+.side td.q{text-align:right;color:var(--ink);font-weight:600;white-space:nowrap;padding-left:20px;font-variant-numeric:tabular-nums}
+.side tr.last th{color:var(--ink);font-weight:600}
+.side .names th{color:var(--ink);font-weight:600;width:37%;padding-right:16px}
+.side .key{margin-top:10px}.side p{margin:10px 0 0;color:var(--soft);font-size:15px}
+.side svg[viewBox]{display:block;width:100%;height:auto;margin-top:12px;overflow:visible}.side svg[viewBox] text{font:500 13px var(--text);fill:var(--soft);font-variant-numeric:tabular-nums}
+.src{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px clamp(40px,6vw,104px);margin:44px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.src dt{font:800 20px/1.25 var(--display);letter-spacing:-.01em}.src dd{margin:6px 0 0;color:var(--soft);max-width:62ch}
+.end-links{margin-top:64px;padding:20px var(--gut) 36px;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;color:var(--soft);border-top:1px solid var(--line)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:820px){
+.wide{display:none}.short{display:inline}.top{top:-42px}.view{scroll-margin-top:60px}
+header{grid-template-columns:1fr auto auto;padding:0;gap:0 16px}.name{font-size:17px}.old{grid-column:2;font-size:14px;padding:4px 10px}.by{grid-column:3;padding:9px 0;font-size:15px;line-height:24px}
+nav{grid-column:1/-1;justify-content:space-between;gap:0 8px;font-size:15px;padding-bottom:4px}nav a{padding:11px 2px}
+.seg button,.reset{min-height:44px}.seg button{display:grid;place-items:center}
+.part,.src,.gd{grid-template-columns:minmax(0,1fr)}.steps details>summary{padding:11px 0}.tb.words td:last-child,.tb.words thead th:last-child{display:none}.tb.words tbody small{display:block}.tb.words th:first-child{white-space:normal;min-width:136px}.tb th:first-child{position:sticky;left:0;background:var(--page)}.tb tr.on th:first-child{background:var(--zone)}.tb{font-size:15px}.tb th,.tb td{padding-left:14px}.steps{padding-left:30px}
+.lead{padding:6px 0 14px}
+.tabs{min-height:62px;gap:0;margin:0 -10px}.tabs button{padding:10px 4px 12px;text-align:center}
+.tabs b{font-size:13.5px}.tabs span{font-size:13px}.tabs .t{display:none}.tabs .c{float:none}
+.first{min-height:0}.chart{flex:none;height:clamp(230px,calc(100svh - 384px),420px)}.bar p{font-size:15px;min-height:3em;line-height:1.4}
+.plot>.bar .seg{width:100%}.seg button{flex:1;text-align:center}.top2 .seg{width:100%}
+.ctrl,.four{grid-template-columns:minmax(0,1fr)}.cal button{min-height:48px}
+.stage{height:440px}#labels div{font-size:12.5px}#labels b{font-size:12.5px}#labels .left b{font-size:16px}
+.foot{grid-template-columns:1fr 1fr;gap:2px 18px}.foot p{grid-column:1/-1;justify-content:flex-start}.foot button{box-sizing:border-box;min-height:44px}}
+@media(max-width:1200px){nav .wide{display:none}nav .short{display:inline}}
+@media(min-width:821px) and (max-width:1390px){header{gap:0 24px}.name .wide{display:none}.name .short{display:inline}}
+@media(min-width:821px) and (max-width:1000px){.name{display:none}nav{grid-column:1/3}}
+@media(max-width:520px){.name{display:none}.old{grid-column:3}.by{grid-column:1/3;justify-self:start}}
+@media(max-width:820px){.top2 .short{display:inline}}
+@media(max-width:350px){nav{font-size:13.5px;gap:0}nav a{padding:12px 1px}.name{font-size:15px}.by{font-size:14px}}
+@media(max-width:1000px){.duel{grid-template-columns:minmax(0,1fr)}.duel svg.w{height:280px}.four{grid-template-columns:minmax(0,1fr)}.plan #pt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@media(max-width:455px){.cal{grid-template-columns:36px repeat(12,minmax(0,1fr))}.cal>span{visibility:hidden}.cal .l{display:none}.cal .s{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="band top"><header><div class="name"><span class="wide">Canadian smartphone demand, 2026</span><span class="short">Phone demand, 2026</span></div>
+<nav aria-label="Pages"><a href="#forecast">Forecast</a><a href="#scenarios">Scenarios</a><a href="#planner"><span class="wide">Stock planner</span><span class="short">Stock</span></a><a href="#models"><span class="wide">Model comparison</span><span class="short">Models</span></a><a href="#method"><span class="wide">How it was built</span><span class="short">Method</span></a></nav>
+<a class="old" href="https://canadian-smartphone-demand-forecasting-for-2026-gbq7kezxhapaad.streamlit.app/">First version</a>
+<a class="by" href="https://rrraiyan.github.io">Raiyan Razi Rahman</a></header></div>
+<main id="main" tabindex="-1">
+<noscript><p style="padding:20px">The charts need JavaScript. The model guide and how the forecast was built are further down this page.</p></noscript>
+<div class="view" id="forecast"><section class="first">
+<div class="band">
+<div class="lead"><h1 tabindex="-1">Canada’s 2026 smartphone forecast</h1></div>
+<div class="tabs" id="tabs" role="group" aria-label="Choose a brand"></div></div>
+<div class="plot"><div class="bar"><p id="cap" aria-live="polite"></p>
+<div class="seg" id="range" role="group" aria-label="Time shown"><button type="button" data-r="all" aria-pressed="true">All years</button><button type="button" data-r="next" aria-pressed="false">Forecast only</button></div></div>
+<div class="chart" id="chart"><svg id="line" tabindex="0" role="slider" aria-label="Month on the sales chart" aria-valuemin="1"></svg><div id="tip" hidden></div></div></div>
+</section>
+<section class="months" id="months"><div class="top2"><div><h2>November and December bring a quarter of the year</h2>
+<p>Each mark is 10,000 phones. Pick a month for its total, or a brand to see its share.<span class="short"> Totals are in millions.</span></p></div>
+<div class="seg views" role="group" aria-label="Arrange the phones"><button type="button" data-v="month" aria-pressed="true">Month by month</button><button type="button" data-v="year" aria-pressed="false">Against last year</button></div></div>
+<div class="stage" id="stage"><canvas id="cv" role="img"></canvas><div id="labels" aria-hidden="true"></div></div>
+<div class="foot" id="foot"></div>
+<div class="sec"><h2>The year by brand</h2><div class="scroll" tabindex="0" role="region" aria-label="The year by brand"><table class="tb" id="yt"></table></div>
+<div class="dds"><details class="dd"><summary>Every month, with the likely low and high</summary><div class="in"><div class="scroll" tabindex="0" role="region" aria-label="Forecast by month"><table class="tb" id="table"></table></div></div></details></div>
+<div class="acts"><button type="button" class="reset" id="fdl">Download the forecast (CSV)</button></div></div></section></div>
+<section class="view what" id="scenarios"><div class="top2"><div><h1 tabindex="-1">Test prices and launch dates</h1>
+<p>Set a price change, then add or remove launches. Each brand's own model recalculates the year.</p></div></div>
+<div class="ctrl"><div><label for="cpi">Consumer prices (CPI) by November 2026 <output id="cpiOut" for="cpi"></output></label>
+<input type="range" id="cpi" min="-20" max="20" step="1" value="5"><div class="ticks" aria-hidden="true"><span>−20%</span><span>−10%</span><span>0</span><span>+10%</span><span>+20%</span></div>
+<p class="hint">The change builds up month by month and reaches the full amount in November 2026.</p></div>
+<div class="sum"><p id="wsum" aria-live="polite"></p><div class="acts"><button type="button" class="reset" id="reset">Reset</button><button type="button" class="reset" id="sdl">Download (CSV)</button></div></div></div>
+<div class="key"><span><svg width="28" height="4" aria-hidden="true"><path d="M0 2H28" stroke="var(--soft)" stroke-width="2" stroke-dasharray="7 4"/></svg>Forecast</span><span><svg width="28" height="4" aria-hidden="true"><path d="M0 2H28" stroke="var(--ink)" stroke-width="3"/></svg>Your scenario</span><span>Pick a phone under a month to add or remove a launch. Choose as many as you like.</span></div>
+<div class="four" id="four"></div></section>
+<section class="view plan" id="planner"><div class="top2"><div><h1 tabindex="-1">Plan a retailer's stock for 2026</h1>
+<p>For a phone retailer or distributor in Canada. Set your share and get a month-by-month plan.</p></div></div>
+<div class="ctrl"><div class="set">
+<div class="f"><span id="pbL">Brand</span><div class="seg" id="pb" role="group" aria-labelledby="pbL"></div></div>
+<div class="f"><label for="pn">Your share of the brand's sales in Canada</label><div class="pct"><input type="range" id="ps" min="0" max="100" step="0.5" value="5" aria-label="Your share, percent"><span><input type="number" id="pn" min="0" max="100" step="0.1" value="5" inputmode="decimal" aria-describedby="pe">%</span></div><p class="err" id="pe" role="alert" hidden>Enter a share from 0 to 100.</p></div>
+<div class="f"><span id="pcL">Safety stock</span><div class="seg" id="pc" role="group" aria-labelledby="pcL"></div><p id="pw"></p></div>
+<div class="f"><label for="po">Phones you already have</label><div class="own"><input type="number" id="po" min="0" step="1" value="0" inputmode="numeric" aria-describedby="poe"></div><p class="err" id="poe" role="alert" hidden>Enter a whole number, 0 or more.</p></div></div>
+<div class="sum"><p id="psum" aria-live="polite"></p><button type="button" class="reset" id="dl">Download the plan (CSV)</button></div></div>
+<div class="key"><span><svg width="14" height="14" aria-hidden="true"><rect width="14" height="14" rx="3" id="k1"/></svg>Expected sales</span><span><svg width="14" height="14" aria-hidden="true"><rect x=".75" y=".75" width="12.5" height="12.5" rx="3" id="k2"/></svg>Safety stock</span><span id="pr"></span></div>
+<div class="cols" id="cols"><svg id="pg" role="img"></svg></div><table id="pt"></table>
+<div class="sec"><h2 id="ph"></h2><dl class="gd" id="pa"></dl></div>
+<div class="sec"><h2>All four brands at your share</h2><p>Safety stock here is the standard amount. If you stock the expected sales, left over is what stays unsold at the likely low, and short is how many more you would need at the likely high.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="All four brands at your share"><table class="tb" id="pz"></table></div></div></section>
+<section class="view models" id="models"><div class="top2"><div><h1 tabindex="-1">Nine methods, compared for each brand</h1>
+<p>Every method forecast December 2024 to November 2025. The best overall score won.</p></div>
+<div class="seg" id="mb" role="group" aria-label="Brand"></div></div>
+<div class="duel"><div><p id="mc" aria-live="polite"></p><p id="md"></p>
+<div class="key"><span><svg width="28" height="4" aria-hidden="true"><path d="M0 2H28" id="mk" stroke-width="3"/></svg>Estimated sales</span><span><svg width="28" height="4" aria-hidden="true"><path d="M0 2H28" stroke="var(--soft)" stroke-width="2" stroke-dasharray="7 4"/></svg><span id="mn"></span></span></div>
+<svg class="w" id="mg" tabindex="0" role="img"></svg></div>
+<div><table id="mt"></table>
+<p class="n">Pick a method to see its forecast. Errors are monthly averages, so lower is better. Single methods are listed from the best overall score, then the blend.</p></div></div>
+<div class="sec"><h2>What the models add</h2><p id="va"></p><dl class="gd" id="vb"></dl></div>
+<div class="sec"><h2 id="mh"></h2><p id="mw"></p><div class="scroll" tabindex="0" role="region" aria-label="Test results, measure by measure"><table class="tb words" id="ms"></table></div>
+<div class="dds"><details class="dd"><summary>All nine methods on every measure</summary><div class="in"><div class="scroll" tabindex="0" role="region" aria-label="All nine methods on every measure"><table class="tb" id="ma"></table></div></div></details>
+<details class="dd"><summary>The winner against simple rules</summary><div class="in"><p id="mr"></p><div class="scroll" tabindex="0" role="region" aria-label="Winner and simple rules"><table class="tb" id="mq"></table></div></div></details>
+<details class="dd"><summary>How the score works</summary><div class="in"><p>Each method gets up to 100 points on three things: test-year error (60%), error in earlier years (25%) and fit, or how well it follows the ups and downs (15%). For each one, the best of the nine gets full points and the worst gets none.</p></div></details></div></div>
+<div class="sec"><h2>Model guide</h2><p>What each method is, how it works and where it fits.</p><div class="dds" id="guide">
+<details class="dd" data-id="Seasonal-Naive"><summary>Same month last year</summary><div class="in"><p>Repeats what sold in that month a year earlier. The simple rule to beat.</p><dl class="gd"><div><dt>How it works</dt><dd>December's forecast is last December's sales. There is nothing to train.</dd></div><div><dt>Good at</dt><dd>Phones sell in a strong yearly pattern, so this rule is hard to beat.</dd></div><div><dt>Watch for</dt><dd>It cannot see growth, decline or a moved launch.</dd></div><div><dt>Best for</dt><dd>Checking whether a trained model earns its place.</dd></div></dl></div></details>
+<details class="dd" data-id="SARIMAX"><summary>SARIMAX</summary><div class="in"><p>Continues past patterns and seasons, with an added effect for launches, holidays and prices.</p><dl class="gd"><div><dt>How it works</dt><dd>It predicts each month from recent months, the same season in earlier years and its own recent misses, then adds a fixed effect for each outside input.</dd></div><div><dt>Good at</dt><dd>Works with short histories, and each effect can be read off the model.</dd></div><div><dt>Watch for</dt><dd>It assumes each effect is the same size every time.</dd></div><div><dt>Best for</dt><dd>A steady season with a short history, such as Google's.</dd></div></dl></div></details>
+<details class="dd" data-id="Prophet-Multi"><summary>Prophet, all inputs</summary><div class="in"><p>Adds up a trend, a yearly pattern, launches, holidays and prices.</p><dl class="gd"><div><dt>How it works</dt><dd>It fits a trend line that can bend, adds a repeating yearly curve, then adds an effect for each outside input.</dd></div><div><dt>Good at</dt><dd>The parts are easy to see and explain.</dd></div><div><dt>Watch for</dt><dd>It can carry a recent trend too far. For Google it forecast almost twice the actual sales.</dd></div><div><dt>Best for</dt><dd>Long histories with a smooth trend.</dd></div></dl></div></details>
+<details class="dd" data-id="Prophet-Uni"><summary>Prophet, sales only</summary><div class="in"><p>The same idea, using past sales alone.</p><dl class="gd"><div><dt>How it works</dt><dd>A bending trend plus a repeating yearly curve, with no outside inputs.</dd></div><div><dt>Good at</dt><dd>Few settings and nothing else to forecast.</dd></div><div><dt>Watch for</dt><dd>It carries a trend too far in the same way, and cannot react to launches.</dd></div><div><dt>Best for</dt><dd>Showing whether the extra inputs help.</dd></div></dl></div></details>
+<details class="dd" data-id="XGBoost"><summary>XGBoost</summary><div class="in"><p>Many small decision trees, each correcting the ones before it.</p><dl class="gd"><div><dt>How it works</dt><dd>Each tree asks yes or no questions, such as whether last month was above a certain level. The next tree learns from what is still wrong.</dd></div><div><dt>Good at</dt><dd>Finds patterns that are not straight lines, and ignores inputs that do not help.</dd></div><div><dt>Watch for</dt><dd>It cannot forecast far above or below the sales it learned from.</dd></div><div><dt>Best for</dt><dd>Long histories with clear busy and quiet months.</dd></div></dl></div></details>
+<details class="dd" data-id="LightGBM"><summary>LightGBM</summary><div class="in"><p>Also decision trees that correct each other, grown in a different way.</p><dl class="gd"><div><dt>How it works</dt><dd>It always grows the branch that lowers the error most, so a tree can go deep where the data needs it.</dd></div><div><dt>Good at</dt><dd>Fast to train, and it did well on small volumes.</dd></div><div><dt>Watch for</dt><dd>Deep branches can memorise a short history, so its settings need care.</dd></div><div><dt>Best for</dt><dd>Smaller, uneven sales, such as Motorola's.</dd></div></dl></div></details>
+<details class="dd" data-id="CatBoost"><summary>CatBoost</summary><div class="in"><p>Decision trees that treat things like the month as categories.</p><dl class="gd"><div><dt>How it works</dt><dd>It grows balanced trees and handles labels, such as month or quarter, without turning them into sizes.</dd></div><div><dt>Good at</dt><dd>Steady results with little tuning.</dd></div><div><dt>Watch for</dt><dd>With only one row per month it has few examples of each label.</dd></div><div><dt>Best for</dt><dd>Data with many labels.</dd></div></dl></div></details>
+<details class="dd" data-id="GP"><summary>Gaussian process</summary><div class="in"><p>Predicts from the past months that look most alike.</p><dl class="gd"><div><dt>How it works</dt><dd>It measures how similar a new month is to every past month and leans on the closest ones. It also reports how unsure it is.</dd></div><div><dt>Good at</dt><dd>Works well with little data and gives its own range.</dd></div><div><dt>Watch for</dt><dd>Far from anything seen before, it falls back toward an average month.</dd></div><div><dt>Best for</dt><dd>Small data sets where the range matters, such as Samsung's.</dd></div></dl></div></details>
+<details class="dd" data-id="Ensemble"><summary>Blend of models</summary><div class="in"><p>A weighted average of several of the seven trained models.</p><dl class="gd"><div><dt>How it works</dt><dd>Models are added one at a time, and each time the one that lowers the error in earlier years most is picked. The number of picks sets each weight.</dd></div><div><dt>Good at</dt><dd>Mistakes that point in different directions cancel out.</dd></div><div><dt>Watch for</dt><dd>A weak model in the mix pulls the blend with it, as Prophet did for Google.</dd></div><div><dt>Best for</dt><dd>Cases where no single model stands out.</dd></div></dl></div></details>
+</div></div></section>
+<section class="view method" id="method"><div class="top2"><div><h1 tabindex="-1">How the forecast was built</h1>
+<p>This project estimates monthly phone sales for each brand from Canadian import records, then tests nine ways to forecast them.</p></div></div>
+<div class="part"><h2>Estimate monthly sales</h2>
+<ol class="steps">
+<li><h3>Count the phones entering Canada</h3><p>Nine Statistics Canada files hold 10,098 import records: 192 million smartphones from January 2011 to October 2025.</p><details><summary>More detail<span class="sr">: Count the phones entering Canada</span></summary><p>Two customs codes are needed. Smartphones moved from code 8517.12 to 8517.13 in 2022, so using one code alone would lose years of imports.</p></details></li>
+<li><h3>Find the delay from port to shop</h3><p>Phones land before they sell. Imports were compared with electronics store sales at delays of zero to six months, and one month was used.</p><details><summary>More detail<span class="sr">: Find the delay from port to shop</span></summary><p>The comparison used the percentage change in both series, with a t-test on the best match to check that it was stronger than chance.</p><p>A second check looked at how many days Bell, Rogers and Best Buy hold stock. Where the two checks disagreed, store sales decided.</p></details></li>
+<li><h3>Split each month by brand</h3><p>StatCounter's monthly market shares divide the phones between Apple, Samsung, Google and Motorola.</p><details><summary>More detail<span class="sr">: Split each month by brand</span></summary><p>Google's history starts with the first Pixel in October 2016. Motorola's starts in January 2014, when it moved to Lenovo. Both brands worked very differently before then.</p></details></li>
+<li><h3>Test if searches rise before sales</h3><p>Google searches for iPhone, Samsung Galaxy, Pixel and Moto went through a Granger causality test, which checks if past searches help predict sales.</p><details><summary>More detail<span class="sr">: Test if searches rise before sales</span></summary><p>An augmented Dickey-Fuller test first checked if each series was stable over time, and unstable ones were turned into month-to-month changes. Trend and season were then removed, so two series that both peak in December would not look linked for that reason alone.</p><p>The test ran at delays of one to six months. Strong evidence (p below 0.01) gave searches their full weight, weaker evidence a smaller weight, and p of 0.5 or more no weight.</p><p>Only delays where searches come first could count. With 12 comparisons at once, the bar was raised from 0.05 to 0.0042 to avoid lucky matches.</p></details></li>
+<li><h3>Scale imports up to total sales</h3><p>Import records alone miss part of the market. In 2024 they show 10.5 million phones against an estimated 14.1 million sold, so each year is scaled to its sales estimate.</p><details><summary>More detail<span class="sr">: Scale imports up to total sales</span></summary><p>Each brand's months are scaled to add up to its share of that year's estimate. Imports, market share and searches decide how the year is spread across its months.</p><p>December 2025 was not available yet. It was estimated from the last three Novembers and Decembers, so 11 months were not stretched to fill 12. The years 2011 to 2013 have no sales estimate and are not scaled.</p></details></li>
+</ol>
+<div class="side"><div><h3>Imports and yearly sales</h3><div class="key"><span><svg width="28" height="4" aria-hidden="true"><path d="M0 2H28" stroke="var(--ink)" stroke-width="3"/></svg>Estimated sales</span><span><svg width="28" height="4" aria-hidden="true"><path d="M0 2H28" stroke="var(--soft)" stroke-width="2" stroke-dasharray="7 4"/></svg>Imports</span></div><svg viewBox="-12 0 472 236" role="img" aria-label="Phones imported and estimated phones sold, 2014 to 2024. In 2024, 10.5 million imported and 14.1 million sold."><line x1="30" x2="460" y1="206.0" y2="206.0" stroke="var(--line)"/><text x="22" y="210.0" text-anchor="end">8M</text><line x1="30" x2="460" y1="158.0" y2="158.0" stroke="var(--line)"/><text x="22" y="162.0" text-anchor="end">10M</text><line x1="30" x2="460" y1="110.0" y2="110.0" stroke="var(--line)"/><text x="22" y="114.0" text-anchor="end">12M</text><line x1="30" x2="460" y1="62.0" y2="62.0" stroke="var(--line)"/><text x="22" y="66.0" text-anchor="end">14M</text><line x1="30" x2="460" y1="14.0" y2="14.0" stroke="var(--line)"/><text x="22" y="18.0" text-anchor="end">16M</text><text x="44.0" y="228" text-anchor="middle">2014</text><text x="122.4" y="228" text-anchor="middle">2016</text><text x="200.8" y="228" text-anchor="middle">2018</text><text x="279.2" y="228" text-anchor="middle">2020</text><text x="357.6" y="228" text-anchor="middle">2022</text><text x="436.0" y="228" text-anchor="middle">2024</text><path d="M44.0 59.6L83.2 78.8L122.4 76.4L161.6 74.0L200.8 71.6L240.0 71.6L279.2 107.6L318.4 88.4L357.6 81.2L396.8 66.8L436.0 59.6L436.0 146.5L396.8 139.5L357.6 128.5L318.4 144.3L279.2 116.2L240.0 91.8L200.8 74.0L161.6 78.8L122.4 60.1L83.2 45.4L44.0 52.4Z" fill="var(--soft)" opacity=".13"/><path d="M44.0 52.4L83.2 45.4L122.4 60.1L161.6 78.8L200.8 74.0L240.0 91.8L279.2 116.2L318.4 144.3L357.6 128.5L396.8 139.5L436.0 146.5" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="7 4"/><path d="M44.0 59.6L83.2 78.8L122.4 76.4L161.6 74.0L200.8 71.6L240.0 71.6L279.2 107.6L318.4 88.4L357.6 81.2L396.8 66.8L436.0 59.6" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><p>Phones a year, in millions. The gap is what step 5 corrects.</p></div>
+<div><h3>Example: Apple in June 2024</h3>
+<table><tbody>
+<tr><th scope="row">Phones imported in May 2024</th><td class="q">742,376</td></tr>
+<tr><th scope="row">Apple's market share in June</th><td class="q">58.81%</td></tr>
+<tr><th scope="row">Apple's part of those imports</th><td class="q">436,591</td></tr>
+<tr class="last"><th scope="row">Estimated sales, after searches and scaling</th><td class="q">507,279</td></tr>
+</tbody></table></div></div></div>
+<div class="part"><h2>Prepare the data</h2>
+<ol class="steps" start="6">
+<li><h3>Check the data before modelling</h3><p>The checks covered stability over time, extreme months and season, using only months before the test year.</p><details><summary>More detail<span class="sr">: Check the data before modelling</span></summary><p>Through November 2024, October to December sold 45% to 80% more than January to March, depending on the brand. That is why every model gets the season in some form.</p><p>Extreme months were flagged but kept, because a big launch or holiday month is real demand.</p></details></li>
+<li><h3>Build the inputs</h3><p>Twelve inputs describe each month: recent sales, launches, season and prices.</p><details><summary>More detail<span class="sr">: Build the inputs</span></summary><p>Averages use only the months before the one being forecast. Launch months were entered by hand from each brand's release history.</p><p>Sales are modelled on a log scale, so a 10% miss counts the same in a quiet month as in December.</p></details></li>
+<li><h3>Keep the test year out</h3><p>December 2024 to November 2025 was set aside before any scaling or tuning.</p><details><summary>More detail<span class="sr">: Keep the test year out</span></summary><p>Scaling learns from the training months only and is then applied to the test year. Doing it the other way round would leak later information into training and make the errors look better than they are.</p></details></li>
+</ol>
+<div class="side"><div><h3>The 12 inputs</h3>
+<table class="names"><tbody>
+<tr><th scope="row">Past sales</th><td>Last month, same month last year, 3-month average, 12-month average</td></tr>
+<tr><th scope="row">Events</th><td>Launch month, holiday season, back to school, Black Friday</td></tr>
+<tr><th scope="row">Calendar</th><td>Month, quarter, time since the start</td></tr>
+<tr><th scope="row">Economy</th><td>Consumer price index (CPI)</td></tr>
+</tbody></table></div></div></div>
+<div class="part"><h2>Train, compare and forecast</h2>
+<ol class="steps" start="9">
+<li><h3>Tune seven models on earlier years</h3><p>Optuna, a tool that searches for good settings, tried 475 combinations per brand and 1,900 in total.</p><details><summary>More detail<span class="sr">: Tune seven models on earlier years</span></summary><p>Each try trained on past months and forecast the next 12, then moved forward a year and repeated. Apple, Samsung and Motorola had five of these earlier tests. Google, with a shorter history, had three.</p></details></li>
+<li><h3>Test them the way they are used</h3><p>In the test year, each model forecast one month, then used its own result to forecast the next, with no actual sales from that year.</p><details><summary>More detail<span class="sr">: Test them the way they are used</span></summary><p>This is harder than giving the model the real sales every month, but it is exactly how the 2026 forecast works. The errors shown are for a full year ahead.</p></details></li>
+<li><h3>Score nine methods</h3><p>The seven models, a blend of them and a simple rule were scored on test-year error (60%), earlier years (25%) and fit (15%). <a href="#models">See the comparison</a>.</p><details><summary>More detail<span class="sr">: Score nine methods</span></summary><p>The blend adds one model at a time, always the one that lowers the error in earlier years most.</p></details></li>
+<li><h3>Retrain the winner and forecast 2026</h3><p>Each winner was tuned again with every month up to November 2025, then forecast the next 12 months.</p><details><summary>More detail<span class="sr">: Retrain the winner and forecast 2026</span></summary><p>Prices follow their latest 12-month trend, and launch months are set for each brand.</p><p>The planning range for Samsung and Google comes from the model itself. The tree models behind Apple and Motorola do not give one, so theirs is 15% either side.</p></details></li>
+</ol>
+<div class="side"><div><h3>How the tests move forward</h3><div class="key"><span><svg width="14" height="14" aria-hidden="true"><rect width="14" height="14" rx="3" fill="var(--track)"/></svg>Trained on</span><span><svg width="14" height="14" aria-hidden="true"><rect width="14" height="14" rx="3" fill="var(--apple)"/></svg>Forecast and checked</span><span><svg width="14" height="14" aria-hidden="true"><rect width="14" height="14" rx="3" fill="var(--ink)"/></svg>Test year</span></div><svg viewBox="0 0 460 166" role="img" aria-label="Five earlier tests, each training on all months before it and forecasting the next 12, then a final test on December 2024 to November 2025."><rect x="0" y="6" width="271.9" height="17" rx="3" fill="var(--track)"/><rect x="273.9" y="6" width="29.0" height="17" rx="3" fill="var(--apple)"/><text x="8" y="19" style="fill:var(--ink)">Earlier test 1</text><rect x="0" y="33" width="302.9" height="17" rx="3" fill="var(--track)"/><rect x="304.9" y="33" width="29.0" height="17" rx="3" fill="var(--apple)"/><text x="8" y="46" style="fill:var(--ink)">Earlier test 2</text><rect x="0" y="60" width="334.0" height="17" rx="3" fill="var(--track)"/><rect x="336.0" y="60" width="29.0" height="17" rx="3" fill="var(--apple)"/><text x="8" y="73" style="fill:var(--ink)">Earlier test 3</text><rect x="0" y="87" width="365.0" height="17" rx="3" fill="var(--track)"/><rect x="367.0" y="87" width="29.0" height="17" rx="3" fill="var(--apple)"/><text x="8" y="100" style="fill:var(--ink)">Earlier test 4</text><rect x="0" y="114" width="396.0" height="17" rx="3" fill="var(--track)"/><rect x="398.0" y="114" width="29.0" height="17" rx="3" fill="var(--apple)"/><text x="8" y="127" style="fill:var(--ink)">Earlier test 5</text><rect x="0" y="141" width="427.0" height="17" rx="3" fill="var(--track)"/><rect x="429.0" y="141" width="29.0" height="17" rx="3" fill="var(--ink)"/><text x="8" y="154" style="fill:var(--ink)">Final test</text></svg><p>Months run left to right, February 2011 to November 2025. Shown for Apple.</p></div></div></div>
+<dl class="src"><div><dt>Data</dt><dd>Statistics Canada for imports and store sales, StatCounter for market share, SellCell for yearly sales, Google Trends for searches, and the Bank of Canada for prices.</dd></div>
+<div><dt>Tools</dt><dd>Python, pandas, statsmodels, scikit-learn, XGBoost, LightGBM, CatBoost, Prophet and Optuna. The <a href="https://github.com/rrraiyan/Canadian-Smartphone-Demand-Forecasting-for-2026">full notebook is on GitHub</a>.</dd></div></dl></section>
+</main>
+<footer class="end-links" id="end"><a href="https://github.com/rrraiyan/Canadian-Smartphone-Demand-Forecasting-for-2026">Code</a><a href="https://canadian-smartphone-demand-forecasting-for-2026-gbq7kezxhapaad.streamlit.app/">First version</a><a href="https://rrraiyan.github.io">Portfolio</a><a href="https://rrraiyan.github.io/Raiyan_Razi_Rahman_CV.pdf">CV</a></footer>
+<script>
+/* one view at a time, each with its own link */
+(()=>{const T={forecast:'Forecast',scenarios:'Scenarios',planner:'Stock planner',models:'Model comparison',method:'How it was built'},all=q=>document.querySelectorAll(q);
+history.scrollRestoration='manual';
+function show(first){const h=location.hash.slice(1),v=T[h]?h:'forecast';if(!first&&h&&!T[h]&&h!=='months')return;
+  all('.view').forEach(x=>x.classList.toggle('on',x.id===v));all('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.title=(v==='forecast'?'':T[v]+' | ')+'Canadian smartphone demand, 2026';
+  if(h==='months')document.getElementById('months').scrollIntoView();else if(!first)scrollTo(0,0);
+  if(!first)document.querySelector('.view.on h1').focus({preventScroll:true})}
+addEventListener('hashchange',()=>show());show(true)})();
+</script>
+<script src="data.js"></script>
+<script src="scenarios.js"></script>
+<script src="engine.js"></script>
+<script src="models.js"></script>
+<script>
+const D=window.DATA,$=i=>document.getElementById(i),sum=a=>a.reduce((x,y)=>x+y,0),fmt=n=>n.toLocaleString('en-CA');
+/* a brand picked in one view carries over to the others */
+const pick=b=>document.dispatchEvent(new CustomEvent('brand',{detail:b})),follow=f=>document.addEventListener('brand',e=>f(e.detail));
+const U=10000,ORDER=['Google','Apple','Samsung','Motorola'],ROW=['Apple','Samsung','Google','Motorola'];
+const mon=(m,o)=>new Date(m+'-15').toLocaleDateString('en-CA',o).replace('.',''),big=n=>n>=999500?(n/1e6).toFixed(2)+'M':Math.round(n/1e3)+'K';
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const save=(n,head,rows)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([head+'\n'+rows.map(x=>x.join()).join('\n')+'\n'],{type:'text/csv'}));a.download=n+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
+const tot=b=>sum(D.brands[b].forecast),prev=b=>sum(D.brands[b].history.slice(-12)),chg=b=>{const p=(tot(b)/prev(b)-1)*100;return(p>0?'+':'\u2212')+Math.abs(p).toFixed(1)+'%'};
+/* line chart */
+(()=>{
+const svg=$('line'),box=$('chart'),tip=$('tip'),M=[...D.months,...D.forecastMonths],calm=matchMedia('(prefers-reduced-motion:reduce)');
+const S={};for(const b of ROW){const v=D.brands[b];S[b]=[...v.history,...v.forecast]}
+const F=36,N=48,col=b=>`var(--${b.toLowerCase()})`,lo=(b,i)=>D.brands[b].low[i-F],hi=(b,i)=>D.brands[b].high[i-F];
+let sel=null,peek=null,range='all',at=null,w,h,small,raf,cur=null,shown=0;
+const T0=sum(ROW.map(tot)),P0=sum(ROW.map(prev));
+$('tabs').innerHTML=[null,...ROW].map(b=>{const t=b?tot(b):T0,c=b?chg(b):'\u2212'+Math.abs((T0/P0-1)*100).toFixed(1)+'%';return`<button type="button" data-b="${b||''}" aria-pressed="${!b}"><b>${b||'All'}</b><span class="c">${c}</span><span class="t">${big(t)}</span></button>`}).join('');
+function target(){const s=range==='all'?0:F;let m=0;for(const b of sel?[sel]:ROW)for(let i=s;i<N;i++)m=Math.max(m,sel&&i>=F?hi(b,i):S[b][i],sel&&range==='next'?S[b][i-12]:0);
+  const raw=m/4,p=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=raw);
+  const o={x0:s,top:Math.ceil(m/st)*st,band:sel?1:0,yb:sel&&range==='next'?1:0};for(const b of ROW)o[b]=!sel||sel===b?1:0;return{o,st}}
+const tick=q=>q>=1e6?+(q/1e6).toFixed(2)+'M':+(q/1e3).toFixed(1)+'K';
+const X=i=>L+(i-cur.x0)/(N-1-cur.x0)*(w-L-R),Y=v=>h-30-v/cur.top*(h-54);let L=48,R=88,st;
+const edge=()=>{L=small?40:52;R=small?(sel&&range==='next'?92:74):96};
+function draw(){
+  const pth=(a,o)=>a.map((q,i)=>(i?'L':'M')+X(i+o).toFixed(1)+' '+Y(q).toFixed(1)).join(''),z=Math.max(L,X(F-.5));let o='';
+  o+=`<defs><clipPath id="cl"><rect x="${L-1}" y="0" width="${Math.max(0,(w-L-R+4)*shown)}" height="${h}"/></clipPath></defs><rect x="${z}" y="0" width="${w-R-z+4}" height="${h-30}" fill="var(--zone)"/><text x="${z+10}" y="18">Forecast</text>`;
+  for(let q=0;q<=cur.top*1.001;q+=st)if(Y(q)>=22)o+=`<line x1="${L}" x2="${w-R+4}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(--line)"/><text x="${L-10}" y="${Y(q)+5}" text-anchor="end">${q?tick(q):0}</text>`;
+  M.forEach((m,i)=>{if(X(i)<L-1)return;if(range==='all'?m.endsWith('-01'):(!small||i%2===0))o+=`<text x="${X(i)}" y="${h-6}" text-anchor="middle">${range==='all'?m.slice(0,4):mon(m,{month:'short'})}</text>`});
+  o+='<g clip-path="url(#cl)">';
+  if(sel&&cur.band){const up=[S[sel][F-1],...D.brands[sel].high],dn=[S[sel][F-1],...D.brands[sel].low];o+=`<path d="${pth(up,F-1)}${dn.map((q,i)=>'L'+X(i+F-1).toFixed(1)+' '+Y(q).toFixed(1)).reverse().join('')}Z" fill="${col(sel)}" opacity="${.16*cur.band}"/>`}
+  if(sel&&cur.yb>.01)o+=`<path d="${pth(S[sel].slice(F-12,F),F)}" fill="none" stroke="var(--soft)" stroke-width="2" opacity="${cur.yb}"/>`;
+  for(const b of [...ROW].sort((a,c)=>cur[a]-cur[c])){let a=cur[b];if(a<.01)continue;if(peek&&!sel)a=b===peek?1:.25;const k=`fill="none" stroke="${col(b)}" stroke-width="${sel===b||peek===b?3.5:2.75}" stroke-linejoin="round" opacity="${a}"`;
+    o+=`<path d="${pth(S[b].slice(0,F),0)}" stroke-linecap="round" ${k}/><path d="${pth(S[b].slice(F-1),F-1)}" ${k} stroke-dasharray="8 5"/>`}
+  o+='</g>';
+  if(shown>.98){const E=(sel?[sel]:ROW).map(b=>({t:b,v:Y(S[b][N-1]),c:col(b)}));if(sel&&range==='next')E.push({t:'Year before',v:Y(S[sel][F-1]),c:'var(--soft)'});
+    E.sort((a,b)=>a.v-b.v).forEach((e,i)=>{e.y=i?Math.max(e.v,E[i-1].y+18):e.v;o+=`<g class="end"><circle cx="${X(N-1)}" cy="${e.v}" r="4.5" fill="${e.c}"/><text x="${X(N-1)+10}" y="${e.y+5}">${e.t}</text></g>`})}
+  if(at!==null){o+=`<line x1="${X(at)}" x2="${X(at)}" y1="24" y2="${h-30}" stroke="var(--soft)"/>`;for(const b of sel?[sel]:ROW)o+=`<circle cx="${X(at)}" cy="${Y(S[b][at])}" r="5.5" fill="${col(b)}" stroke="var(--page)" stroke-width="2"/>`}
+  svg.innerHTML=o}
+function info(){
+  svg.setAttribute('aria-valuemax',N);const i=at===null?F:at;svg.setAttribute('aria-valuenow',i+1);
+  const name=mon(M[i],{month:'long',year:'numeric'})+(i>=F?' forecast':'');
+  svg.setAttribute('aria-valuetext',name+': '+(sel?[sel]:ROW).map(b=>b+' '+fmt(Math.round(S[b][i]))).join(', '));
+  if(at===null){tip.hidden=true;return}
+  const row=(n,v,c)=>`<div><span>${c?`<i style="--c:${c}"></i>`:''}${n}</span><span>${v}</span></div>`;let t=`<b>${name}</b>`;
+  if(sel){t+=row(sel,fmt(Math.round(S[sel][at])),col(sel));if(at>=F)t+=row('Range',big(lo(sel,at))+' to '+big(hi(sel,at)));if(at>=12){const p=S[sel][at-12],c=(S[sel][at]/p-1)*100;t+=row('Year before',fmt(Math.round(p)))+row('Change',(c>0?'+':'\u2212')+Math.abs(c).toFixed(1)+'%')}}
+  else t+=ROW.map(b=>row(b,fmt(Math.round(S[b][at])),col(b))).join('')+row('Total',fmt(Math.round(sum(ROW.map(b=>S[b][at])))));
+  tip.innerHTML=t;tip.hidden=false;const x=X(at),tw=tip.offsetWidth;tip.style.transform=`translate(${Math.round(x+18+tw>w?Math.max(0,x-18-tw):x+18)}px,26px)`}
+function move(ms=520){cancelAnimationFrame(raf);const t=target();st=t.st;edge();const from=cur||t.o,t0=performance.now(),s0=shown,dur=calm.matches?0:ms;
+  (function f(n){const k=dur?Math.min(1,Math.max(0,(n-t0)/dur)):1,e=1-(1-k)**4;cur={};for(const q in t.o)cur[q]=from[q]+(t.o[q]-from[q])*e;shown=s0+(1-s0)*e;draw();if(k<1)raf=requestAnimationFrame(f);else info()})(t0)}
+function cap(){const d=sel&&tot(sel)-prev(sel);$('cap').textContent=sel?`${fmt(tot(sel))} ${sel} phones forecast, ${fmt(Math.abs(d))} ${d<0?'fewer':'more'} than the year before. The shaded planning range runs from the likely low to the likely high.`:'Phones sold per month, with the forecast from December 2025 to November 2026. Pick a brand to see its planning range.'}
+const press=(p,x)=>document.querySelectorAll(p+' button').forEach(b=>b.setAttribute('aria-pressed',b===x));
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.b||null;peek=null;press('#tabs',b);cap();info();move();if(sel)pick(sel)};
+$('tabs').onpointerover=e=>{const b=e.target.closest('button');if(e.pointerType==='mouse'&&!sel&&b){peek=b.dataset.b||null;draw()}};
+$('tabs').onpointerleave=()=>{if(peek){peek=null;draw()}};
+$('range').onclick=e=>{const b=e.target.closest('button');if(!b)return;range=b.dataset.r;at=null;press('#range',b);info();move()};
+const set=i=>{i=i===null?null:Math.max(range==='all'?0:F,Math.min(N-1,i));if(i!==at){at=i;draw();info()}};
+svg.onpointermove=svg.onpointerdown=e=>{const x=e.clientX-svg.getBoundingClientRect().left;set(Math.round(cur.x0+(x-L)/(w-L-R)*(N-1-cur.x0)))};
+svg.onpointerleave=e=>{if(e.pointerType==='mouse')set(null)};svg.onblur=()=>set(null);
+svg.onkeydown=e=>{const a=at===null?F:at,k={ArrowLeft:a-1,ArrowRight:at===null?F:a+1,Home:0,End:N-1,Escape:null}[e.key];if(k===undefined)return;e.preventDefault();set(k)};
+cap();new ResizeObserver(()=>{if(!box.clientWidth)return;w=box.clientWidth;h=box.clientHeight;small=w<700;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);if(!cur)move(1300);else{cancelAnimationFrame(raf);const t=target();st=t.st;edge();cur=t.o;shown=1;draw();info()}}).observe(box);
+})();
+/* scenarios: engine.js runs the published models here in the browser */
+(()=>{
+const Q=window.SCENARIO,order=['Google','Samsung','Apple','Motorola'],calm=matchMedia('(prefers-reduced-motion:reduce)'),FM=D.forecastMonths,num=FM.map(m=>+m.slice(5));
+const col=b=>`var(--${b.toLowerCase()})`,same=(a,b)=>[...a].sort().join()===[...b].sort().join(),start=()=>Object.fromEntries(order.map(b=>[b,[...Q.launches[b]]]));
+const model={Apple:'XGBoost',Samsung:'GP',Google:'SARIMAX',Motorola:'LightGBM'};
+const react={
+Apple:['It was offered launch months and prices but found that past sales, the month and the holiday season explained Apple better, so it never uses the other two. Its forecast stays the same in every scenario.'],
+Samsung:['A launch or a price change makes a month look more like some past months and less like others. Each result then feeds the next month, so a change can carry forward.','Samsung has no June, November or December launches in the data. A launch added there takes the model outside what it has learned, and the forecast can even fall.'],
+Google:['A launch month adds about 8% to that month. Prices 1% higher take off about 2%.','Both are estimates that the past data could not confirm statistically, so read the direction more than the exact number.'],
+Motorola:['It never uses launch months. Prices matter only near the levels of 2017 to 2020, so the forecast does not move until prices are 19% lower, and then only slightly.']};
+const still={Apple:'No change. Its model does not use launches or prices.',Motorola:'No change. Its model does not use launches, and prices only matter at \u221219% or lower.'};
+let rate=5,L=start(),at=null,raf,cur;const now={},max={},BASE=Object.fromEntries(order.map(b=>[b,Q.published[b].map(Math.round)]));
+const calc=(r,l)=>{const o=runScenario(r,l);for(const b in o)o[b]=o[b].map(Math.round);return o};
+for(const r of [Q.rates[0],Q.rates[1]])for(const l of [[],num,null]){const o=calc(r,l?Object.fromEntries(order.map(b=>[b,l])):start());for(const b of order)max[b]=Math.max(max[b]||0,...o[b])}
+const pc=(a,b)=>{const p=(a/b-1)*100;return Math.abs(p)<.05?'No change':(p>0?'+':'\u2212')+Math.abs(p).toFixed(1)+'%'};
+const about=b=>document.querySelector(`#guide [data-id="${model[b]}"]`);
+$('four').innerHTML=order.map(b=>`<article data-b="${b}"><h3><span>${b}</span><span class="d"></span></h3><p class="say"></p><svg class="w" tabindex="0" role="img"></svg><div class="cal" role="group" aria-label="${b} launch months" style="--c:${col(b)}"><span>Launch</span>${FM.map((m,i)=>`<button type="button" data-m="${num[i]}" aria-label="${b} launch in ${mon(m,{month:'long',year:'numeric'})}"><i></i><span class="l">${mon(m,{month:'short'})}</span><span class="s">${mon(m,{month:'short'})[0]}</span></button>`).join('')}</div>
+<details class="dd"><summary>How ${b}'s model reacts</summary><div class="in"><p>${b} uses ${model[b]==='GP'?'a ':''}${about(b).querySelector('summary').textContent}. ${about(b).querySelector('dd').textContent}</p>${react[b].map(x=>`<p>${x}</p>`).join('')}</div></details></article>`).join('');
+const el=b=>document.querySelector(`#four [data-b=${b}]`);
+function draw(){for(const b of order){const v=now[b],o=BASE[b],s=el(b).querySelector('svg'),w=s.clientWidth,h=190,G=w<420?36:52,cw=(w-G)/12;if(!w)return;
+  const mx=Math.max(max[b],...v),raw=mx/3,p=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=raw),top=Math.ceil(mx/st)*st,X=i=>G+(i+.5)*cw,Y=q=>h-10-q/top*(h-30),pt=a=>a.map((q,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(q).toFixed(1)).join('');let t='';
+  for(let q=0;q<=top*1.001;q+=st)t+=`<line x1="${G}" x2="${w}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(--line)"/><text x="${G-(G<50?5:10)}" y="${Y(q)+4}" text-anchor="end">${q>=1e6?+(q/1e6).toFixed(2)+'M':q?+(q/1e3).toFixed(1)+'K':0}</text>`;
+  for(const m of L[b]){const i=num.indexOf(m);t+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(v[i])}" y2="${h}" stroke="${col(b)}" opacity=".45"/>`}
+  t+=`<path d="${pt(o)}${v.map((q,i)=>'L'+X(i).toFixed(1)+' '+Y(q).toFixed(1)).reverse().join('')}Z" fill="${col(b)}" opacity=".16"/><path d="${pt(v)}" fill="none" stroke="${col(b)}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="${pt(o)}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="7 4"/>`;
+  if(at!==null)t+=`<line x1="${X(at)}" x2="${X(at)}" y1="12" y2="${h-10}" stroke="var(--soft)"/><circle cx="${X(at)}" cy="${Y(v[at])}" r="5" fill="${col(b)}" stroke="var(--page)" stroke-width="2"/>`;
+  s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=t}}
+function words(){for(const b of order){const v=cur[b],o=BASE[b],a=sum(v),c=sum(o),d=a-c,e=el(b),m=at!==null&&mon(FM[at],{month:'long',year:'numeric'});e.querySelector('.d').textContent=pc(a,c);
+  e.querySelector('.say').textContent=m?`${m}: ${fmt(v[at])} phones, forecast ${fmt(o[at])}`:d?`${fmt(a)} phones, ${fmt(Math.abs(d))} ${d<0?'fewer':'more'} than the forecast.`:still[b]||`${fmt(a)} phones, the same as the forecast.`;
+  e.querySelector('svg').setAttribute('aria-label',`${b} by month. ${m?`${m}: ${fmt(v[at])}, forecast ${fmt(o[at])}`:`Total ${fmt(a)}, forecast ${fmt(c)}`}`);
+  e.querySelectorAll('.cal button').forEach(k=>k.setAttribute('aria-pressed',L[b].includes(+k.dataset.m)))}
+  const a=sum(order.map(b=>sum(cur[b]))),c=sum(order.map(b=>sum(BASE[b]))),d=a-c;
+  $('cpiOut').textContent=rate?`${Math.abs(rate)}% ${rate>0?'higher':'lower'} than expected`:'As expected';$('cpi').setAttribute('aria-valuetext',$('cpiOut').textContent);
+  const n=$('wsum'),bb=document.createElement('b');bb.textContent=big(a)+' phones';n.replaceChildren(bb,d?`${fmt(Math.abs(d))} ${d<0?'fewer':'more'} than the forecast across all four brands (${pc(a,c)==='No change'?'under 0.1%':pc(a,c)}).`:'The forecast, with no changes.');
+  $('reset').disabled=rate===0&&order.every(b=>same(L[b],Q.launches[b]))}
+function go(){cur=calc(rate,L);words();cancelAnimationFrame(raf);const from={},t0=performance.now(),dur=calm.matches?0:380;for(const b of order)from[b]=now[b]||BASE[b];
+  (function f(t){const k=dur?Math.min(1,Math.max(0,(t-t0)/dur)):1,e=1-(1-k)**3;for(const b of order)now[b]=cur[b].map((q,i)=>from[b][i]+(q-from[b][i])*e);draw();if(k<1)raf=requestAnimationFrame(f)})(t0)}
+$('cpi').oninput=e=>{rate=+e.target.value;go()};
+$('reset').onclick=()=>{rate=0;$('cpi').value=0;L=start();go();$('cpi').focus()};
+$('sdl').onclick=()=>save('phone-scenario','month,brand,price_change_percent,launch_month,forecast,scenario',ROW.flatMap(b=>FM.map((m,i)=>[m,b,rate,L[b].includes(num[i])?'yes':'no',BASE[b][i],cur[b][i]])));
+$('four').onclick=e=>{const k=e.target.closest('.cal button');if(!k)return;const b=k.closest('article').dataset.b,m=+k.dataset.m;L[b]=L[b].includes(m)?L[b].filter(x=>x!==m):[...L[b],m];go()};
+const set=i=>{if(i!==at){at=i;words();draw()}};
+$('four').querySelectorAll('svg.w').forEach(s=>{s.onpointermove=s.onpointerdown=e=>{const q=s.getBoundingClientRect(),G=q.width<420?36:52;set(Math.max(0,Math.min(11,Math.floor((e.clientX-q.left-G)/(q.width-G)*12))))};s.onpointerleave=e=>{if(e.pointerType==='mouse')set(null)};s.onblur=()=>set(null);
+  s.onkeydown=e=>{const a=at===null?-1:at,k={ArrowLeft:Math.max(0,a-1),ArrowRight:Math.min(11,a+1),Home:0,End:11,Escape:null}[e.key];if(k===undefined)return;e.preventDefault();set(k)}});
+cur=calc(rate,L);for(const b of order)now[b]=cur[b];words();new ResizeObserver(draw).observe($('four'));
+})();
+/* stock planner */
+(()=>{
+const FM=D.forecastMonths,col=b=>`var(--${b.toLowerCase()})`;
+/* Standard is the published safety stock rule: a quarter of the planning range. */
+const care={None:[()=>0,'Expected sales only, with nothing spare.'],Standard:[(f,lo,hi)=>(hi-lo)/4,'A quarter of the gap between the likely low and high.'],High:[(f,lo,hi)=>hi-f,'Enough to cover sales up to the likely high.']};
+let b='Apple',c='Standard',share=5,own=0,at=null;
+const seg=(id,a,on)=>$(id).innerHTML=a.map(n=>`<button type="button" data-k="${n}" aria-pressed="${n===on}">${n}</button>`).join('');
+seg('pb',ROW,b);seg('pc',Object.keys(care),c);
+const rows=()=>{const v=D.brands[b],k=share/100;let left=own;return FM.map((m,i)=>{const need=Math.round(v.forecast[i]*k),extra=Math.round(care[c][0](v.forecast[i],v.low[i],v.high[i])*k),hold=need+extra,order=Math.max(0,hold-left);left=left+order-need;return{m,need,extra,hold,order}})};
+const tk=q=>q>=1e6?+(q/1e6).toFixed(2)+'M':q>=1e4?+(q/1e3).toFixed(1)+'K':fmt(+q.toFixed(1));
+function chart(R){const s=$('pg'),w=s.clientWidth;if(!w)return;const h=300,small=w<700,G=innerWidth>1000?128:44,cw=(w-G)/12,mx=Math.max(1,...R.map(x=>x.hold)),raw=mx/4,p=10**Math.floor(Math.log10(raw)),st=Math.max(1,[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=raw)),top=Math.ceil(mx/st)*st,base=h-(innerWidth>1000?6:26),Y=q=>base-q/top*(base-26),bw=Math.min(cw*.62,56);let t='';
+  for(let q=0;q<=top*1.001;q+=st)t+=`<line x1="${G}" x2="${w}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(--line)"/><text x="${G-(small?6:12)}" y="${Y(q)+4}" text-anchor="end">${tk(q)}</text>`;
+  R.forEach((r,i)=>{const x=G+i*cw,m=x+cw/2,y1=Y(r.need),y2=Y(r.hold),n=y1-y2;t+=`<g data-i="${i}" class="${at===i?'on':''}"><rect class="bg" x="${x}" y="8" width="${cw}" height="${base-8}" fill="transparent"/><rect x="${m-bw/2}" y="${y1}" width="${bw}" height="${Math.max(0,base-y1)}" fill="${col(b)}"/>${n>.5?`<rect x="${m-bw/2+.75}" y="${y2}" width="${bw-1.5}" height="${Math.max(.5,n-2)}" fill="${col(b)}" fill-opacity=".22" stroke="${col(b)}" stroke-width="1.5"/>`:''}${small?'':`<text class="n" x="${m}" y="${y2-8}" text-anchor="middle">${fmt(r.hold)}</text>`}${innerWidth>1000?'':`<text x="${m}" y="${h-6}" text-anchor="middle">${small&&cw<34?mon(r.m,{month:'short'})[0]:mon(r.m,{month:'short'})}</text>`}</g>`});
+  s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=t}
+function say(R){$('pr').textContent=at===null?(innerWidth>1000?'':'Tap a month for its numbers.'):`${mon(R[at].m,{month:'long',year:'numeric'})}: hold ${fmt(R[at].hold)} (${fmt(R[at].need)} expected, ${fmt(R[at].extra)} safety), order ${fmt(R[at].order)}`}
+/* yearly figures use the same rules as the published project: confidence from the test-year error, range width against expected sales */
+const W=n=>MODELS.brands[n].models[0],conf=e=>e<15?'High':e<25?'Moderate':'Lower',width=r=>r<20?'Low':r<35?'Moderate':'High';
+const year=n=>{const v=D.brands[n],f=sum(v.forecast),lo=sum(v.low),hi=sum(v.high),i=v.forecast.indexOf(Math.max(...v.forecast));return{f,over:f-lo,short:hi-f,safe:(hi-lo)/4,range:(hi-lo)/f*100,i}};
+const pct=x=>x.toFixed(1)+'%';
+function advice(){const y=year(b),w=W(b),v=D.brands[b].forecast,p=mon(FM[y.i],{month:'long',year:'numeric'}),t=[...v.keys()].sort((q,z)=>v[z]-v[q]).slice(0,3).sort((q,z)=>q-z),part=Math.round(sum(t.map(i=>v[i]))/y.f*100),names=t.map(i=>mon(FM[i],{month:'long'}));
+  $('ph').textContent=`Planning advice for ${b}`;const a=Math.abs(w.bias);
+  $('pa').innerHTML=[['Forecast confidence',`${conf(w.err)}. In its test year the model was off by ${pct(w.err)} a month on average.`],
+  ['Uncertainty',`${width(y.range)}. The gap from the likely low to the likely high is ${Math.round(y.range)}% of expected sales.`],
+  ['Safety stock',`The standard amount is ${pct(y.safe/y.f*100)} on top of expected sales, or ${fmt(Math.round(y.safe*share/100))} phones over the year at your share.`],
+  ['Drift',a<=8?`Small. The model forecast ${pct(a)} too ${w.bias<0?'low':'high'} on average in its test year, so no correction is needed.`:`The model forecast ${pct(a)} too ${w.bias<0?'low':'high'} on average in its test year. ${w.bias<0?'Keep more spare stock':'Order in smaller steps'} and check early sales against the plan.`],
+  ['Busiest months',`${names[0]}, ${names[1]} and ${names[2]} bring ${part}% of the year. The peak is ${p}, so have that stock in place the month before.`],
+  ['Ordering',y.range<35?'The range is steady enough to agree larger orders early and adjust each month.':'The range is wide. Agree smaller orders and review them every month as real sales come in.']].map(([k,x])=>`<div><dt>${k}</dt><dd>${x}</dd></div>`).join('')}
+function all(){const k=share/100,u=x=>fmt(Math.round(x*k)),Z=ROW.map(n=>[n,year(n)]),S=q=>sum(Z.map(z=>z[1][q]));
+  $('pz').innerHTML=`<thead><tr><th scope="col">Brand</th><th scope="col">Expected sales</th><th scope="col">Safety stock</th><th scope="col">Left over</th><th scope="col">Short</th><th scope="col">Confidence</th><th scope="col">Uncertainty</th><th scope="col">Peak month</th></tr></thead><tbody>${Z.map(([n,y])=>`<tr class="${n===b?'on':''}"><th scope="row">${n}</th><td>${u(y.f)}</td><td>${u(y.safe)} <small>${pct(y.safe/y.f*100)}</small></td><td>${u(y.over)}</td><td>${u(y.short)}</td><td>${conf(W(n).err)}</td><td>${width(y.range)}</td><td>${mon(FM[y.i],{month:'short',year:'numeric'})}</td></tr>`).join('')}<tr class="all"><th scope="row">All four</th><td>${u(S('f'))}</td><td>${u(S('safe'))} <small>${pct(S('safe')/S('f')*100)}</small></td><td>${u(S('over'))}</td><td>${u(S('short'))}</td><td></td><td></td><td></td></tr></tbody>`}
+function plan(){const R=rows(),peak=R.reduce((x,y)=>y.hold>x.hold?y:x),name=mon(peak.m,{month:'long',year:'numeric'});
+  const B=document.createElement('b');B.textContent=`Hold ${fmt(peak.hold)} in ${mon(peak.m,{month:'long'})}`;
+  $('psum').replaceChildren(B,`${name} is the busiest month for ${b}: ${fmt(peak.need)} expected sales and ${fmt(peak.extra)} safety stock. Over 12 months you would expect to sell ${fmt(sum(R.map(x=>x.need)))} and order ${fmt(sum(R.map(x=>x.order)))}.`);
+  $('pw').textContent=care[c][1];for(const[k,a]of[['k1',{fill:col(b)}],['k2',{fill:col(b),'fill-opacity':.22,stroke:col(b),'stroke-width':1.5}]])for(const q in a)$(k).setAttribute(q,a[q]);
+  $('pg').setAttribute('aria-label',`${b} phones to hold each month at a ${share}% share. Highest in ${name}: ${fmt(peak.hold)}.`);
+  const line=(n,k)=>`<tr><th scope="row">${n}</th>${R.map(x=>`<td>${fmt(x[k])}</td>`).join('')}</tr>`;
+  $('pt').innerHTML=`<caption class="sr">${b} stock plan</caption><thead><tr><th scope="col"><span class="sr">Row</span></th>${R.map(x=>`<th scope="col">${mon(x.m,{month:'short'})}</th>`).join('')}</tr></thead><tbody>${line('Expected sales','need')}${line('Safety stock','extra')}${line('Phones to hold','hold')}${line('Phones to order','order')}</tbody>`;
+  chart(R);say(R);advice();all()}
+for(const[id,f]of[['pb',k=>b=k],['pc',k=>c=k]])$(id).onclick=e=>{const k=e.target.closest('button');if(!k)return;f(k.dataset.k);$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===k));plan();if(id==='pb')pick(b)};
+follow(n=>{if(n===b)return;b=n;$('pb').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===b));plan()});
+$('ps').oninput=e=>{share=+e.target.value;$('pn').value=share;bad(false);plan()};
+const bad=x=>{$('pe').hidden=!x;$('pn').setAttribute('aria-invalid',x)};
+$('pn').oninput=e=>{const v=e.target.valueAsNumber,ok=v>=0&&v<=100;bad(!ok);if(ok){share=v;$('ps').value=v;plan()}};
+$('po').oninput=e=>{const v=e.target.value===''?0:e.target.valueAsNumber,ok=Number.isInteger(v)&&v>=0;$('poe').hidden=ok;$('po').setAttribute('aria-invalid',!ok);if(ok){own=v;plan()}};
+$('cols').onpointermove=$('cols').onpointerdown=e=>{const g=e.target.closest('g[data-i]'),i=g?+g.dataset.i:null;if(i!==at){at=i;const R=rows();chart(R);say(R)}};
+$('cols').onpointerleave=e=>{if(e.pointerType==='mouse'&&at!==null){at=null;const R=rows();chart(R);say(R)}};
+$('dl').onclick=()=>save('stock-plan-'+b.toLowerCase(),'month,brand,share_percent,expected_sales,safety_stock,phones_to_hold,phones_to_order',rows().map(x=>[x.m,b,share,x.need,x.extra,x.hold,x.order]));
+plan();new ResizeObserver(()=>{const R=rows();chart(R);say(R)}).observe($('cols'));
+})();
+/* models: test results from the published run, checked by export_models.py */
+(()=>{
+const M=window.MODELS,FM=M.months,NAME={GP:'Gaussian process','Seasonal-Naive':'Same month last year','Prophet-Multi':'Prophet, all inputs','Prophet-Uni':'Prophet, sales only',Ensemble:'Blend of models'},nm=id=>NAME[id]||id,col=b=>`var(--${b.toLowerCase()})`;
+let b='Apple',k=0,at=null;const cur=()=>M.brands[b].models[k],pct=x=>x.toFixed(1)+'%';
+for(const n in M.brands){const A=M.brands[n].models,i=A.findIndex(m=>m.id==='Ensemble');A.push({...A.splice(i,1)[0],score:null})}
+$('mb').innerHTML=ROW.map(n=>`<button type="button" data-k="${n}">${n}</button>`).join('');
+function draw(){const s=$('mg'),w=s.clientWidth;if(!w)return;const h=s.clientHeight,A=M.brands[b].actual,P=cur().pred,G=w<420?40:52,B=h-28,cw=(w-G)/12,mx=Math.max(...A,...P),raw=mx/4,p=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=raw),top=Math.ceil(mx/st)*st,X=i=>G+(i+.5)*cw,Y=q=>B-q/top*(B-12),pt=a=>a.map((q,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(q).toFixed(1)).join('');let t='';
+  for(let q=0;q<=top*1.001;q+=st)t+=`<line x1="${G}" x2="${w}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(--line)"/><text x="${G-8}" y="${Y(q)+4}" text-anchor="end">${q>=1e6?+(q/1e6).toFixed(2)+'M':q?+(q/1e3).toFixed(1)+'K':0}</text>`;
+  FM.forEach((m,i)=>t+=`<text x="${X(i)}" y="${h-6}" text-anchor="middle">${cw<34?mon(m,{month:'short'})[0]:mon(m,{month:'short'})}</text>`);
+  t+=`<path d="${pt(A)}" fill="none" stroke="${col(b)}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="${pt(P)}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="7 4"/>`;
+  if(at!==null)t+=`<line x1="${X(at)}" x2="${X(at)}" y1="12" y2="${B}" stroke="var(--soft)"/><circle cx="${X(at)}" cy="${Y(P[at])}" r="4" fill="var(--soft)" stroke="var(--page)" stroke-width="2"/><circle cx="${X(at)}" cy="${Y(A[at])}" r="5" fill="${col(b)}" stroke="var(--page)" stroke-width="2"/>`;
+  s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=t}
+function say(){const c=cur(),N=M.brands[b].models.find(m=>m.id==='Seasonal-Naive'),full=at===null?'':mon(FM[at],{month:'long',year:'numeric'});
+  $('mc').textContent=at!==null?`${full}: ${fmt(M.brands[b].actual[at])} ${b} phones estimated sold, ${fmt(c.pred[at])} forecast by ${c.id==='Seasonal-Naive'?'the same month last year':nm(c.id)}.`:c===N?`For ${b}, repeating the same month last year was off by ${pct(c.err)} a month in the test year and ${pct(c.cv)} in earlier years.`:`${k?'':'The winner, '}${nm(c.id)}${k?'':','} was off by ${pct(c.err)} a month for ${b} in the test year and ${pct(c.cv)} in earlier years. Repeating last year was off by ${pct(N.err)} and ${pct(N.cv)}.`;
+  $('mg').setAttribute('aria-label',`${b} sales against the ${nm(c.id)} forecast, December 2024 to November 2025. ${$('mc').textContent}`)}
+/* step by step: the chosen method next to the winner and the simple rule */
+const MS=[['Test-year error','err',pct,'The average monthly miss from December 2024 to November 2025.',0],['Earlier years','cv',pct,'The average miss in earlier 12-month tests, which were also used to tune the models.',0],['Fit (R\u00b2)','r2',x=>(x<0?'\u2212':'')+Math.abs(x).toFixed(2),'How well it follows the ups and downs. 1 is perfect, and below 0 is worse than using the average.',1],
+['Drift','bias',x=>(x>0?'+':x<0?'\u2212':'')+Math.abs(x).toFixed(1)+'%','Leaning too high (+) or too low (\u2212) over the year. Close to 0 is best.',2],['Direction','dir',x=>x+' of 11','Months where it got the rise or fall right.',1],['October to December','q4',pct,'The miss in the busiest quarter.',0],['Launch months','launch',pct,'The miss in months with a launch.',0],['Overall score','score',x=>x===null?'–':x.toFixed(1),'Out of 100. The highest score wins.',1]];
+const low=x=>x==='Blend of models'?'the blend of models':x==='Same month last year'?'the same month last year':x;
+function steps(){const A=M.brands[b].models,w=A[0],s=A.find(m=>m.id==='Seasonal-Naive'),c=cur(),C=[c];if(c!==w)C.push(w);if(c!==s)C.push(s);
+  $('mh').textContent=`${nm(c.id)} for ${b}, measure by measure`;
+  $('ms').innerHTML=`<thead><tr><th scope="col">Measure</th>${C.map(m=>`<th scope="col">${nm(m.id)}${m===w?' (winner)':''}</th>`).join('')}<th scope="col">What it means</th></tr></thead><tbody>${MS.map(([n,k,f,t])=>`<tr><th scope="row">${n}<small>${t}</small></th>${C.map(m=>`<td>${f(m[k])}</td>`).join('')}<td>${t}</td></tr>`).join('')}</tbody>`}
+function brand(){const A=M.brands[b].models,w=A[0],r=A[1],s=A.find(m=>m.id==='Seasonal-Naive'),best=(k,h)=>[...A].sort((x,y)=>h?y[k]-x[k]:x[k]-y[k])[0],e=best('err'),q=best('cv');
+  let t=`${nm(w.id)} won for ${b} with a score of ${w.score.toFixed(1)}, ahead of ${low(nm(r.id))} with ${r.score.toFixed(1)}. `;
+  t+=e===w?`${nm(w.id)} had the lowest test-year error of the nine (${pct(w.err)})`:`${nm(e.id)} had a slightly lower test-year error (${pct(e.err)} against ${pct(w.err)}), but it was off by ${pct(e.cv)} in earlier years against ${pct(w.cv)}`;
+  t+=e===w?(q===w?` and in earlier years (${pct(w.cv)}).`:`. In earlier years it was off by ${pct(w.cv)}, against ${pct(q.cv)} for the best method there, ${low(nm(q.id))}.`):'.';
+  $('mw').textContent=t;
+  $('ma').innerHTML=`<thead><tr><th scope="col">Method</th>${MS.map(m=>`<th scope="col">${m[0]}</th>`).join('')}</tr></thead><tbody>${A.map((m,i)=>`<tr class="${i?'':'on'}"><th scope="row">${nm(m.id)}${i?'':' (winner)'}</th>${MS.map(([,k,f])=>`<td>${f(m[k])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  const p=M.brands[b].simple,R=[[nm(w.id)+' (winner)',w.err],['Same month last year',s.err],['Average of the last 6 months',p.avg6],['Average of the last 3 months',p.avg3],['Last month',p.last]];
+  $('mr').textContent=`Rules anyone could use in a spreadsheet, with their test-year errors for ${b}.`;
+  $('mq').innerHTML=`<thead><tr><th scope="col">Forecast</th><th scope="col">Test-year error</th></tr></thead><tbody>${R.map(([n,v],i)=>`<tr class="${i?'':'on'}"><th scope="row">${n}</th><td>${pct(v)}</td></tr>`).join('')}</tbody>`}
+function mark(){$('mt').querySelectorAll('tbody tr').forEach((r,i)=>{r.className=i===k?'on':'';r.querySelector('button').setAttribute('aria-pressed',i===k)});$('mn').textContent=nm(cur().id)+(cur().id==='Seasonal-Naive'?'':' forecast');$('md').textContent=document.querySelector(`#guide [data-id="${cur().id}"] .in p`).textContent;steps();say();draw()}
+function table(){const L=M.brands[b].models,mx=Math.max(...L.map(m=>m.err));$('mb').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===b));$('mk').setAttribute('stroke',col(b));
+  $('mt').innerHTML=`<caption class="sr">${b}: single methods from the best score, then the blend</caption><thead><tr><th scope="col">Method</th><th scope="col">Test-year error</th><th scope="col">Earlier years</th></tr></thead><tbody style="--c:${col(b)}">${L.map((m,i)=>`<tr><td><button type="button">${nm(m.id)}${i?'':'<em>Winner</em>'}</button></td><td><span class="eb"><i style="width:calc((100% - 62px)*${(m.err/mx).toFixed(4)})"></i>${pct(m.err)}</span></td><td>${pct(m.cv)}</td></tr>`).join('')}</tbody>`;brand();mark()}
+/* the winners against repeating last year, all four brands */
+{const V=ROW.map(n=>{const B=M.brands[n],w=B.models[0],s=B.models.find(m=>m.id==='Seasonal-Naive'),off=m=>Math.round((sum(m.pred)/sum(B.actual)-1)*100);return{n,w,s,wo:off(w),so:off(s),ew:Math.round((1-w.err/s.err)*100),cw:Math.round((1-w.cv/s.cv)*100)}}),list=a=>a.slice(0,-1).join(', ')+' and '+a.at(-1),ok=V.filter(v=>v.w.err<v.s.err),no=V.filter(v=>v.w.err>=v.s.err),g=V.find(v=>v.n==='Google'),up=Math.round((sum(M.brands.Google.actual)/sum(D.brands.Google.history.slice(-24,-12))-1)*100);
+$('va').innerHTML='Phones sell in a strong yearly pattern, so repeating last year is a hard rule to beat. Here is where the winning models do better. The rule also cannot <a href="#scenarios">test a launch or a price change</a>.';
+$('vb').innerHTML=[['They follow growth',`Google's sales rose ${up}% in the test year. Repeating last year would have missed ${-g.so}% of them, while ${nm(g.w.id)} finished ${g.wo}% too high.`],
+['Lower error in earlier years',`All four winners did better than repeating last year: ${list(V.map(v=>`${v.cw}% lower for ${v.n}`))}.`],
+['Lower error in the test year',`${ok.length===3?'Three':ok.length} of four did better: ${list(ok.map(v=>`${v.ew}% lower for ${v.n}`))}. ${no.map(v=>`${v.n} was close, at ${pct(v.w.err)} against ${pct(v.s.err)}`).join('. ')}.`],
+['Better sense of direction',`The winners got the monthly rise or fall right ${sum(V.map(v=>v.w.dir))} times out of 44. Repeating last year managed ${sum(V.map(v=>v.s.dir))}.`]].map(([k,x])=>`<div><dt>${k}</dt><dd>${x}</dd></div>`).join('')}
+$('mb').onclick=e=>{const x=e.target.closest('button');if(x){b=x.dataset.k;k=0;at=null;table();pick(b)}};
+follow(n=>{if(n!==b){b=n;k=0;at=null;table()}});
+$('mt').onclick=e=>{const x=e.target.closest('tbody tr');if(x){k=x.sectionRowIndex;at=null;mark()}};
+const set=i=>{if(i!==at){at=i;say();draw()}},g=$('mg');
+g.onpointermove=g.onpointerdown=e=>{const q=g.getBoundingClientRect(),G=q.width<420?40:52;set(Math.max(0,Math.min(11,Math.floor((e.clientX-q.left-G)/(q.width-G)*12))))};
+g.onpointerleave=e=>{if(e.pointerType==='mouse')set(null)};g.onblur=()=>set(null);
+g.onkeydown=e=>{const a=at===null?-1:at,v={ArrowLeft:Math.max(0,a-1),ArrowRight:Math.min(11,a+1),Home:0,End:11,Escape:null}[e.key];if(v===undefined)return;e.preventDefault();set(v)};
+table();new ResizeObserver(draw).observe(g);
+})();
+/* phone bars */
+/* marks: cumulative rounding keeps every brand's count equal to its yearly total */
+const P=[];for(const b of ORDER){let c=0,k=0;D.brands[b].forecast.forEach((v,m)=>{c+=v;const t=Math.round(c/U);for(;k<t;k++)P.push({b,m,i:k})})}
+const N={},L={};for(const b of ORDER){N[b]=P.filter(p=>p.b===b).length;L[b]=Math.round(prev(b)/U)}
+const T=D.forecastMonths.map((_,m)=>sum(ORDER.map(b=>D.brands[b].forecast[m])));
+const cv=$('cv'),cx=cv.getContext('2d'),stage=$('stage'),still=matchMedia('(prefers-reduced-motion:reduce)');
+let view='month',focus=null,hot=null,W,H,G,ghosts=[],raf,cols=[];
+function layout(){
+  if(!stage.clientWidth)return;W=stage.clientWidth;H=stage.clientHeight;const r=devicePixelRatio||1;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
+  const small=W<700,lab=[];ghosts=[];cols=[];
+  if(view==='month'){
+    const top=small?36:44,bot=24,gap=small?5:18,cw=(W-gap*11)/12,max=Math.max(...D.forecastMonths.map((_,m)=>P.filter(p=>p.m===m).length));
+    let best=null;for(let n=3;n<16;n++){const px=cw/n,py=(H-top-bot)/Math.ceil(max/n),s=Math.min(px,py/1.62);if(!best||s>best.s)best={n,s}}
+    const n=best.n,px=cw/n,py=Math.min(px*1.75,(H-top-bot)/Math.ceil(max/n));G={w:Math.min(px*.76,py*.52),h:py*.84};
+    D.forecastMonths.forEach((m,j)=>{const x0=j*(cw+gap),ps=P.filter(p=>p.m===j);ps.forEach((p,k)=>{p.tx=x0+(k%n)*px+(px-G.w)/2;p.ty=H-bot-(Math.floor(k/n)+1)*py+(py-G.h)});
+      const y=H-bot-Math.ceil(ps.length/n)*py;cols.push({x:x0,w:cw});
+      lab.push([x0+cw/2,H-bot+5,mon(m,{month:'short'}),''],[x0+cw/2,y-(small?18:24),'<b>'+(small?(T[j]/1e6).toFixed(1):big(T[j]))+'</b>',''])});
+  }else{
+    const cells=b=>Math.max(N[b],L[b]);
+    const put=(boxes,rows,px,py,n)=>{G={w:px*.7,h:py*.84};boxes.forEach(([b,x0,y0])=>{for(const p of P)if(p.b===b){p.tx=n?x0+(p.i%n)*px:x0+Math.floor(p.i/rows)*px;p.ty=n?y0+Math.floor(p.i/n)*py:y0+(p.i%rows)*py;p.old=p.i<L[b]}
+      for(let i=N[b];i<L[b];i++)ghosts.push({b,x:n?x0+(i%n)*px:x0+Math.floor(i/rows)*px,y:n?y0+Math.floor(i/n)*py:y0+(i%rows)*py})})};
+    const text=b=>{const d=tot(b)-prev(b);return`<b>${b} ${chg(b)}</b>${big(Math.abs(d))} ${d<0?'fewer':'more'} phones`};
+    if(W>=850){const gap=40,top=62,min={Apple:170,Samsung:185,Google:175,Motorola:190},wid=(b,r,px)=>Math.max(Math.ceil(cells(b)/r)*px,min[b]);let best;
+      for(let r=6;r<40;r++){const py=(H-top)/r;let px=py/1.62;while(px>2&&sum(ROW.map(b=>wid(b,r,px)))+gap*3>W)px-=.1;if(!best||px>best.px)best={r,px,py:Math.min(py,px*1.75)}}
+      let x=0;const bx=ROW.map(b=>{const q=[b,x,top];lab.push([x,0,text(b),'left']);x+=wid(b,best.r,best.px)+gap;return q});put(bx,best.r,best.px,best.py)}
+    else{const lh=42;let n=40,px,py;do{n++;px=W/n;py=Math.min(px*1.75,(H-lh*4-10)/sum(ROW.map(b=>Math.ceil(cells(b)/n))))}while(py<px*1.25&&n<120);let y=0;const bx=ROW.map(b=>{lab.push([0,y,text(b),'left']);const q=[b,0,y+lh-4];y+=lh+Math.ceil(cells(b)/n)*py;return q});put(bx,0,px,py,n)}
+  }
+  $('labels').innerHTML=lab.map(([x,y,h,c])=>`<div class="${c}" style="left:${x}px;top:${y}px">${h}</div>`).join('');
+  cv.setAttribute('aria-label',view==='month'?`${P.length} phone marks, each 10,000 phones, stacked by month. December 2025 is the tallest at ${fmt(T[0])}, May 2026 the shortest at ${fmt(Math.min(...T))}.`:'The same phones by brand against last year. '+ROW.map(b=>`${b} ${chg(b)}`).join(', ')+'.');
+}
+function mark(x,y,c,a,hollow){cx.globalAlpha=a;const{w,h}=G,r=Math.min(w*.24,3);cx.beginPath();cx.roundRect(x+(hollow?.5:0),y+(hollow?.5:0),w-(hollow?1:0),h-(hollow?1:0),r);
+  if(hollow){cx.strokeStyle=c;cx.lineWidth=1;cx.stroke()}else{cx.fillStyle=c;cx.fill();if(w>5){cx.globalAlpha=a*.5;cx.fillStyle=field;cx.fillRect(x+w*.32,y+h*.085,w*.36,Math.max(1,h*.05))}}}
+let C={},field;
+function colours(){for(const b of ORDER)C[b]=css('--'+b.toLowerCase());field=css('--page')}
+function paint(ga){if(!W)return;cx.clearRect(0,0,W,H);for(const p of P){const off=(focus&&p.b!==focus)||(hot!==null&&view==='month'&&p.m!==hot);mark(p.x,p.y,C[p.b],off?.22:view==='year'&&p.b==='Google'&&p.old?1-.55*ga:1)}
+  for(const g of ghosts)mark(g.x,g.y,C[g.b],(focus&&g.b!==focus?.22:.85)*ga,true)}
+function go(first){cancelAnimationFrame(raf);layout();const dur=still.matches?0:850,t0=performance.now();
+  P.forEach((p,i)=>{if(first){p.x=p.tx;p.y=still.matches?p.ty:p.ty-H*.55-(i%7)*9}p.sx=p.x;p.sy=p.y;p.d=still.matches?0:first?p.m*45+(1-p.ty/H)*260:(p.tx/W)*260});
+  $('labels').animate?.([{opacity:0},{opacity:1}],{duration:dur?500:0,delay:dur?(first?500:650):0,fill:'backwards'});
+  (function f(t){let on=false;for(const p of P){const k=dur?Math.max(0,Math.min(1,(t-t0-p.d)/dur)):1,e=1-(1-k)**4;p.x=p.sx+(p.tx-p.sx)*e;p.y=p.sy+(p.ty-p.sy)*e;if(k<1)on=true}
+    paint(dur?Math.max(0,Math.min(1,(t-t0-700)/400)):1);if(on||t-t0<1150&&dur)raf=requestAnimationFrame(f)})(performance.now())}
+document.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{view=b.dataset.v;hot=null;document.querySelectorAll('.views button').forEach(x=>x.setAttribute('aria-pressed',x===b));go()});
+$('foot').innerHTML=ROW.map(b=>`<button type="button" aria-pressed="false" data-b="${b}"><i class="ph" style="--c:var(--${b.toLowerCase()})"></i><span><b>${b}</b> ${big(tot(b))}</span></button>`).join('')+'<p id="note" aria-live="polite"></p>';
+const base='';
+function note(){const n=$('note');n.innerHTML=hot!==null?`${mon(D.forecastMonths[hot],{month:'long',year:'numeric'})}: ${focus?focus+' '+fmt(D.brands[focus].forecast[hot]):fmt(T[hot])} phones`:view==='year'?'<i class="ph" style="--c:transparent;box-shadow:inset 0 0 0 1.5px var(--ink)"></i><span>lost</span><i class="ph" style="--c:var(--google);margin-left:12px"></i><span>gained since last year</span>':base}
+document.querySelectorAll('.foot button').forEach(b=>b.onclick=()=>{focus=focus===b.dataset.b?null:b.dataset.b;document.querySelectorAll('.foot button').forEach(x=>{x.setAttribute('aria-pressed',x.dataset.b===focus);x.classList.toggle('dim',!!focus)});note();paint(1)});
+document.querySelector('.views').addEventListener('click',note);
+cv.onpointermove=cv.onpointerdown=e=>{if(view!=='month')return;const x=e.offsetX,i=cols.findIndex(c=>x>=c.x&&x<=c.x+c.w);const n=i<0?null:i;if(n!==hot){hot=n;note();paint(1)}};
+cv.onpointerleave=()=>{if(hot!==null){hot=null;note();paint(1)}};
+{const FM=D.forecastMonths,all=k=>sum(ROW.map(k)),nn=n=>fmt(Math.round(n)),peak=v=>mon(FM[v.indexOf(Math.max(...v))],{month:'short',year:'numeric'}),ch=(a,p)=>(a>p?'+':'\u2212')+Math.abs((a/p-1)*100).toFixed(1)+'%',row=(n,p,f,v,c='')=>`<tr class="${c}"><th scope="row">${n}</th><td>${fmt(p)}</td><td>${fmt(f)}</td><td>${ch(f,p)}</td><td>${(f/all(tot)*100).toFixed(1)}%</td><td>${nn(f/12)}</td><td>${peak(v)}</td></tr>`;
+$('yt').innerHTML='<thead><tr>'+['Brand','Year before','Forecast','Change','Share','Average month','Peak month'].map(x=>`<th scope="col">${x}</th>`).join('')+'</tr></thead><tbody>'+ROW.map(b=>row(b,prev(b),tot(b),D.brands[b].forecast)).join('')+row('All four',all(prev),all(tot),T,'all')+'</tbody>';
+$('table').innerHTML='<thead><tr><th scope="col">Month</th>'+ROW.map(b=>`<th scope="col">${b}</th>`).join('')+'<th scope="col">All four</th></tr></thead><tbody>'+FM.map((m,i)=>`<tr><th scope="row">${mon(m,{month:'short',year:'numeric'})}</th>${ROW.map(b=>{const v=D.brands[b];return`<td>${fmt(v.forecast[i])}<small>${fmt(v.low[i])} to ${fmt(v.high[i])}</small></td>`}).join('')}<td>${fmt(T[i])}</td></tr>`).join('')+'</tbody>';
+$('fdl').onclick=()=>save('phone-forecast-2026','month,brand,forecast,likely_low,likely_high',ROW.flatMap(b=>FM.map((m,i)=>[m,b,D.brands[b].forecast[i],D.brands[b].low[i],D.brands[b].high[i]])))}
+
+colours();note();
+new ResizeObserver(()=>{cancelAnimationFrame(raf);layout();for(const p of P){p.x=p.tx;p.y=p.ty}paint(1)}).observe(stage);
+</script></body></html>
