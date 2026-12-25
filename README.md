@@ -4,17 +4,19 @@
 
 A forecasting system that predicts monthly 2026 smartphone demand in Canada for Apple, Samsung, Google and Motorola. Each brand's model is chosen from nine candidates on a 12-month holdout, where the champions for Apple, Samsung and Google beat a same-month-last-year forecast by up to 15%. The forecasts are served in an interactive dashboard.
 
+**[Open the live dashboard](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/)** or click a screenshot to go straight to that page. It runs in the browser, with nothing to install.
+
+**Forecast:** monthly sales for each brand, with the range to plan for.
+
 [![Forecast page: monthly phone sales and the 2026 forecast with its planning range for Apple, Samsung, Google and Motorola](images/dashboard/forecast.png)](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/)
 
-**[Open the live dashboard](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/)** and see the forecast for each brand, month by month. It runs in the browser, with nothing to install.
+**Stock planner:** enter a retailer's share of sales and the phones it already holds, and get monthly orders and safety stock.
+
+[![Stock planner page: expected sales and safety stock for each month of 2026](images/dashboard/stock-planner.png)](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#planner)
 
 ## The new dashboard
 
 **Chart update:** every brand now has its own panel and scale, and every forecast shows its planning range, from the likely low to the likely high.
-
-**[Stock planner](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#planner).** Enter a retailer's share of sales and the phones it already holds. Get monthly orders and safety stock.
-
-[![Stock planner page: expected sales and safety stock for each month of 2026](images/dashboard/stock-planner.png)](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#planner)
 
 There is more to open:
 
