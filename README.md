@@ -4,23 +4,23 @@
 
 A forecasting system that predicts monthly 2026 smartphone demand in Canada for Apple, Samsung, Google and Motorola. Each brand's model is chosen from nine candidates on a 12-month holdout, where the champions for Apple, Samsung and Google beat a same-month-last-year forecast by up to 15%. The forecasts are served in an interactive dashboard.
 
-[![The dashboard on a laptop and a phone, showing monthly phone sales and the 2026 forecast for Apple, Samsung, Google and Motorola](images/dashboard/dashboard.png)](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/)
+[![Forecast page: monthly phone sales and the 2026 forecast with its planning range for Apple, Samsung, Google and Motorola](images/dashboard/forecast.png)](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/)
 
 **[Open the live dashboard](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/)** and see the forecast for each brand, month by month. It runs in the browser, with nothing to install.
 
 ## The new dashboard
 
-The dashboard has a new design and more to work with. Click a page to open it.
+**Chart update:** every brand now has its own panel and scale, and every forecast shows its planning range, from the likely low to the likely high.
 
-| [Scenarios](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#scenarios) | [Stock planner](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#planner) |
-|---|---|
-| [![Scenarios page with a price slider and launch months for each brand](images/dashboard/scenarios.png)](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#scenarios) | [![Stock planner page with market share, safety stock and monthly orders](images/dashboard/stock-planner.png)](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#planner) |
-| Move prices by up to 20% either way, pick any launch months, and see how each brand's model responds. | Enter a retailer's share of sales and the phones it already holds. Get monthly orders and safety stock. |
+**[Stock planner](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#planner).** Enter a retailer's share of sales and the phones it already holds. Get monthly orders and safety stock.
 
-| [Model comparison](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#models) | [How it was built](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#method) |
-|---|---|
-| [![Model comparison page with a chart and the errors of nine methods](images/dashboard/model-comparison.png)](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#models) | [![How it was built page with numbered steps and a chart of imports and sales](images/dashboard/how-it-was-built.png)](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#method) |
-| Compare nine methods for each brand, see what the winners add over repeating last year, and read a plain guide to each one. | Follow the project in 12 steps, from Canadian import records to the 2026 forecast. |
+[![Stock planner page: expected sales and safety stock for each month of 2026](images/dashboard/stock-planner.png)](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#planner)
+
+There is more to open:
+
+- **[Scenarios](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#scenarios):** move prices by up to 20% either way, pick any launch months, and see how each brand's model responds.
+- **[Model comparison](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#models):** compare nine methods for each brand and see what the winners add over repeating last year.
+- **[How it was built](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#method):** follow the project in 12 steps, from Canadian import records to the 2026 forecast.
 
 Forecasts, scenarios and stock plans download as CSV files.
 

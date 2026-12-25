@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/">
 <meta property="og:image" content="https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/preview.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Line chart of monthly phone sales in Canada for four brands, with the 2026 forecast dashed.">
+<meta property="og:image:alt" content="Monthly phone sales in Canada for four brands, each with its 2026 forecast and planning range.">
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%235B0F2B'/%3E%3Crect x='10' y='5' width='12' height='22' rx='3' fill='%23FFB800'/%3E%3C/svg%3E">
@@ -22,7 +22,7 @@
 <style>
 :root{--band:#5B0F2B;--on:#FFF1EC;--on-soft:#EBC5C2;--mark:#FFB800;
 --page:#fff;--ink:#34101D;--soft:#6F4B58;--line:#EADFE1;--zone:#FBF4F4;--tip:#fff;
---apple:#7A1F3D;--samsung:#DE6F98;--google:#C27C00;--motorola:#0F6A94;--ring:#C27C00;--track:#D9C6CB;
+--apple:#7A1F3D;--samsung:#DE6F98;--google:#C27C00;--motorola:#0F6A94;--ring:#C27C00;--track:#D9C6CB;--past:#8C727B;
 --display:"Cabinet Grotesk","Arial Narrow",sans-serif;--text:"General Sans",Arial,sans-serif;
 --gut:max(clamp(18px,3.4vw,52px),calc((100vw - 1400px)/2));color-scheme:only light}
 *{box-sizing:border-box}
@@ -62,6 +62,7 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
 .plot{flex:1;display:flex;flex-direction:column;padding:14px var(--gut) 16px;min-height:0}
 .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;min-height:44px}
 .bar p{margin:0;color:var(--soft);font-size:16px}
+.lg{display:flex;flex-wrap:wrap;align-items:center;gap:2px 28px}.lg .key{margin:0;gap:2px 20px;font-size:14px}
 .seg{display:inline-flex;border:1px solid var(--soft);border-radius:8px;overflow:clip}
 .seg button{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 16px;font-weight:500;font-size:15px;line-height:1.4;white-space:nowrap}
 .seg button:hover{background:var(--zone)}
@@ -70,8 +71,8 @@ nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text
 .seg button:active,.foot button:active,.tabs button:active{opacity:.8}
 .chart{position:relative;flex:1;min-height:230px;max-height:640px;margin-top:8px}
 #line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;touch-action:pan-y;cursor:crosshair}
-#line text{font:500 14px var(--text);fill:var(--soft);font-variant-numeric:tabular-nums}
-#line .end text{fill:var(--ink);font-weight:600;font-size:15px}
+#line text{font:400 13px var(--text);fill:var(--soft);font-variant-numeric:tabular-nums}
+#line .nm{fill:var(--ink);font-weight:600;font-size:15px}
 #tip{position:absolute;top:0;left:0;pointer-events:none;background:var(--tip);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 24px rgb(0 0 0/.12);padding:10px 14px 12px;font-size:15px;line-height:1.5;width:236px;font-variant-numeric:tabular-nums}
 #tip[hidden]{display:none}
 #tip b{display:block;font-weight:600}
@@ -225,7 +226,7 @@ nav{grid-column:1/-1;justify-content:space-between;gap:0 8px;font-size:15px;padd
 .lead{padding:6px 0 14px}
 .tabs{min-height:62px;gap:0;margin:0 -10px}.tabs button{padding:10px 4px 12px;text-align:center}
 .tabs b{font-size:13.5px}.tabs span{font-size:13px}.tabs .t{display:none}.tabs .c{float:none}
-.first{min-height:0}.chart{flex:none;height:clamp(230px,calc(100svh - 384px),420px)}.bar p{font-size:15px;min-height:3em;line-height:1.4}
+.first{min-height:0}.chart{flex:none;height:clamp(230px,calc(100svh - 363px),420px)}.bar p{font-size:15px;line-height:1.4}
 .plot>.bar .seg{width:100%}.seg button{flex:1;text-align:center}.top2 .seg{width:100%}
 .ctrl,.four{grid-template-columns:minmax(0,1fr)}.cal button{min-height:48px}
 .stage{height:440px}#labels div{font-size:12.5px}#labels b{font-size:12.5px}#labels .left b{font-size:16px}
@@ -235,6 +236,7 @@ nav{grid-column:1/-1;justify-content:space-between;gap:0 8px;font-size:15px;padd
 @media(min-width:821px) and (max-width:1000px){.name{display:none}nav{grid-column:1/3}}
 @media(max-width:520px){.name{display:none}.old{grid-column:3}.by{grid-column:1/3;justify-self:start}}
 @media(max-width:820px){.top2 .short{display:inline}}
+@media(max-width:389px){.lg .key{font-size:13px;gap:2px 11px}.lg .key span{gap:6px}.lg .key svg{width:16px}}
 @media(max-width:350px){nav{font-size:13.5px;gap:0}nav a{padding:12px 1px}.name{font-size:15px}.by{font-size:14px}}
 @media(max-width:1000px){.duel{grid-template-columns:minmax(0,1fr)}.duel svg.w{height:280px}.four{grid-template-columns:minmax(0,1fr)}.plan #pt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @media(max-width:455px){.cal{grid-template-columns:36px repeat(12,minmax(0,1fr))}.cal>span{visibility:hidden}.cal .l{display:none}.cal .s{display:block}}
@@ -252,7 +254,7 @@ nav{grid-column:1/-1;justify-content:space-between;gap:0 8px;font-size:15px;padd
 <div class="band">
 <div class="lead"><h1 tabindex="-1">Canada’s 2026 smartphone forecast</h1></div>
 <div class="tabs" id="tabs" role="group" aria-label="Choose a brand"></div></div>
-<div class="plot"><div class="bar"><p id="cap" aria-live="polite"></p>
+<div class="plot"><div class="bar"><div class="lg"><p id="cap" aria-live="polite"></p><div class="key" id="ck"></div></div>
 <div class="seg" id="range" role="group" aria-label="Time shown"><button type="button" data-r="all" aria-pressed="true">All years</button><button type="button" data-r="next" aria-pressed="false">Forecast only</button></div></div>
 <div class="chart" id="chart"><svg id="line" tabindex="0" role="slider" aria-label="Month on the sales chart" aria-valuemin="1"></svg><div id="tip" hidden></div></div></div>
 </section>
@@ -270,7 +272,7 @@ nav{grid-column:1/-1;justify-content:space-between;gap:0 8px;font-size:15px;padd
 <input type="range" id="cpi" min="-20" max="20" step="1" value="5"><div class="ticks" aria-hidden="true"><span>−20%</span><span>−10%</span><span>0</span><span>+10%</span><span>+20%</span></div>
 <p class="hint">The change builds up month by month and reaches the full amount in November 2026.</p></div>
 <div class="sum"><p id="wsum" aria-live="polite"></p><div class="acts"><button type="button" class="reset" id="reset">Reset</button><button type="button" class="reset" id="sdl">Download (CSV)</button></div></div></div>
-<div class="key"><span><svg width="28" height="4" aria-hidden="true"><path d="M0 2H28" stroke="var(--soft)" stroke-width="2" stroke-dasharray="7 4"/></svg>Forecast</span><span><svg width="28" height="4" aria-hidden="true"><path d="M0 2H28" stroke="var(--ink)" stroke-width="3"/></svg>Your scenario</span><span>Pick a phone under a month to add or remove a launch. Choose as many as you like.</span></div>
+<div class="key"><span><svg width="28" height="4" aria-hidden="true"><path d="M0 2H28" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="5 4"/></svg>Forecast</span><span><svg width="28" height="4" aria-hidden="true"><path d="M0 2H28" stroke="var(--ink)" stroke-width="2"/></svg>Your scenario</span><span>Pick a phone under a month to add or remove a launch. Choose as many as you like.</span></div>
 <div class="four" id="four"></div></section>
 <section class="view plan" id="planner"><div class="top2"><div><h1 tabindex="-1">Plan a retailer's stock for 2026</h1>
 <p>For a phone retailer or distributor in Canada. Set your share and get a month-by-month plan.</p></div></div>
@@ -289,7 +291,7 @@ nav{grid-column:1/-1;justify-content:space-between;gap:0 8px;font-size:15px;padd
 <p>Every method forecast December 2024 to November 2025. The best overall score won.</p></div>
 <div class="seg" id="mb" role="group" aria-label="Brand"></div></div>
 <div class="duel"><div><p id="mc" aria-live="polite"></p><p id="md"></p>
-<div class="key"><span><svg width="28" height="4" aria-hidden="true"><path d="M0 2H28" id="mk" stroke-width="3"/></svg>Estimated sales</span><span><svg width="28" height="4" aria-hidden="true"><path d="M0 2H28" stroke="var(--soft)" stroke-width="2" stroke-dasharray="7 4"/></svg><span id="mn"></span></span></div>
+<div class="key"><span><svg width="28" height="4" aria-hidden="true"><path d="M0 2H28" id="mk" stroke-width="2"/></svg>Estimated sales</span><span><svg width="28" height="4" aria-hidden="true"><path d="M0 2H28" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="5 4"/></svg><span id="mn"></span></span></div>
 <svg class="w" id="mg" tabindex="0" role="img"></svg></div>
 <div><table id="mt"></table>
 <p class="n">Pick a method to see its forecast. Errors are monthly averages, so lower is better. Single methods are listed from the best overall score, then the blend.</p></div></div>
@@ -319,7 +321,7 @@ nav{grid-column:1/-1;justify-content:space-between;gap:0 8px;font-size:15px;padd
 <li><h3>Test if searches rise before sales</h3><p>Google searches for iPhone, Samsung Galaxy, Pixel and Moto went through a Granger causality test, which checks if past searches help predict sales.</p><details><summary>More detail<span class="sr">: Test if searches rise before sales</span></summary><p>An augmented Dickey-Fuller test first checked if each series was stable over time, and unstable ones were turned into month-to-month changes. Trend and season were then removed, so two series that both peak in December would not look linked for that reason alone.</p><p>The test ran at delays of one to six months. Strong evidence (p below 0.01) gave searches their full weight, weaker evidence a smaller weight, and p of 0.5 or more no weight.</p><p>Only delays where searches come first could count. With 12 comparisons at once, the bar was raised from 0.05 to 0.0042 to avoid lucky matches.</p></details></li>
 <li><h3>Scale imports up to total sales</h3><p>Import records alone miss part of the market. In 2024 they show 10.5 million phones against an estimated 14.1 million sold, so each year is scaled to its sales estimate.</p><details><summary>More detail<span class="sr">: Scale imports up to total sales</span></summary><p>Each brand's months are scaled to add up to its share of that year's estimate. Imports, market share and searches decide how the year is spread across its months.</p><p>December 2025 was not available yet. It was estimated from the last three Novembers and Decembers, so 11 months were not stretched to fill 12. The years 2011 to 2013 have no sales estimate and are not scaled.</p></details></li>
 </ol>
-<div class="side"><div><h3>Imports and yearly sales</h3><div class="key"><span><svg width="28" height="4" aria-hidden="true"><path d="M0 2H28" stroke="var(--ink)" stroke-width="3"/></svg>Estimated sales</span><span><svg width="28" height="4" aria-hidden="true"><path d="M0 2H28" stroke="var(--soft)" stroke-width="2" stroke-dasharray="7 4"/></svg>Imports</span></div><svg viewBox="-12 0 472 236" role="img" aria-label="Phones imported and estimated phones sold, 2014 to 2024. In 2024, 10.5 million imported and 14.1 million sold."><line x1="30" x2="460" y1="206.0" y2="206.0" stroke="var(--line)"/><text x="22" y="210.0" text-anchor="end">8M</text><line x1="30" x2="460" y1="158.0" y2="158.0" stroke="var(--line)"/><text x="22" y="162.0" text-anchor="end">10M</text><line x1="30" x2="460" y1="110.0" y2="110.0" stroke="var(--line)"/><text x="22" y="114.0" text-anchor="end">12M</text><line x1="30" x2="460" y1="62.0" y2="62.0" stroke="var(--line)"/><text x="22" y="66.0" text-anchor="end">14M</text><line x1="30" x2="460" y1="14.0" y2="14.0" stroke="var(--line)"/><text x="22" y="18.0" text-anchor="end">16M</text><text x="44.0" y="228" text-anchor="middle">2014</text><text x="122.4" y="228" text-anchor="middle">2016</text><text x="200.8" y="228" text-anchor="middle">2018</text><text x="279.2" y="228" text-anchor="middle">2020</text><text x="357.6" y="228" text-anchor="middle">2022</text><text x="436.0" y="228" text-anchor="middle">2024</text><path d="M44.0 59.6L83.2 78.8L122.4 76.4L161.6 74.0L200.8 71.6L240.0 71.6L279.2 107.6L318.4 88.4L357.6 81.2L396.8 66.8L436.0 59.6L436.0 146.5L396.8 139.5L357.6 128.5L318.4 144.3L279.2 116.2L240.0 91.8L200.8 74.0L161.6 78.8L122.4 60.1L83.2 45.4L44.0 52.4Z" fill="var(--soft)" opacity=".13"/><path d="M44.0 52.4L83.2 45.4L122.4 60.1L161.6 78.8L200.8 74.0L240.0 91.8L279.2 116.2L318.4 144.3L357.6 128.5L396.8 139.5L436.0 146.5" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="7 4"/><path d="M44.0 59.6L83.2 78.8L122.4 76.4L161.6 74.0L200.8 71.6L240.0 71.6L279.2 107.6L318.4 88.4L357.6 81.2L396.8 66.8L436.0 59.6" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><p>Phones a year, in millions. The gap is what step 5 corrects.</p></div>
+<div class="side"><div><h3>Imports and yearly sales</h3><div class="key"><span><svg width="28" height="4" aria-hidden="true"><path d="M0 2H28" stroke="var(--ink)" stroke-width="2"/></svg>Estimated sales</span><span><svg width="28" height="4" aria-hidden="true"><path d="M0 2H28" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="5 4"/></svg>Imports</span></div><svg viewBox="-12 0 472 236" role="img" aria-label="Phones imported and estimated phones sold, 2014 to 2024. In 2024, 10.5 million imported and 14.1 million sold."><line x1="30" x2="460" y1="206.0" y2="206.0" stroke="var(--line)"/><text x="22" y="210.0" text-anchor="end">8M</text><line x1="30" x2="460" y1="158.0" y2="158.0" stroke="var(--line)"/><text x="22" y="162.0" text-anchor="end">10M</text><line x1="30" x2="460" y1="110.0" y2="110.0" stroke="var(--line)"/><text x="22" y="114.0" text-anchor="end">12M</text><line x1="30" x2="460" y1="62.0" y2="62.0" stroke="var(--line)"/><text x="22" y="66.0" text-anchor="end">14M</text><line x1="30" x2="460" y1="14.0" y2="14.0" stroke="var(--line)"/><text x="22" y="18.0" text-anchor="end">16M</text><text x="44.0" y="228" text-anchor="middle">2014</text><text x="122.4" y="228" text-anchor="middle">2016</text><text x="200.8" y="228" text-anchor="middle">2018</text><text x="279.2" y="228" text-anchor="middle">2020</text><text x="357.6" y="228" text-anchor="middle">2022</text><text x="436.0" y="228" text-anchor="middle">2024</text><path d="M44.0 59.6L83.2 78.8L122.4 76.4L161.6 74.0L200.8 71.6L240.0 71.6L279.2 107.6L318.4 88.4L357.6 81.2L396.8 66.8L436.0 59.6L436.0 146.5L396.8 139.5L357.6 128.5L318.4 144.3L279.2 116.2L240.0 91.8L200.8 74.0L161.6 78.8L122.4 60.1L83.2 45.4L44.0 52.4Z" fill="var(--soft)" opacity=".13"/><path d="M44.0 52.4L83.2 45.4L122.4 60.1L161.6 78.8L200.8 74.0L240.0 91.8L279.2 116.2L318.4 144.3L357.6 128.5L396.8 139.5L436.0 146.5" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M44.0 59.6L83.2 78.8L122.4 76.4L161.6 74.0L200.8 71.6L240.0 71.6L279.2 107.6L318.4 88.4L357.6 81.2L396.8 66.8L436.0 59.6" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><p>Phones a year, in millions. The gap is what step 5 corrects.</p></div>
 <div><h3>Example: Apple in June 2024</h3>
 <table><tbody>
 <tr><th scope="row">Phones imported in May 2024</th><td class="q">742,376</td></tr>
@@ -376,57 +378,68 @@ const mon=(m,o)=>new Date(m+'-15').toLocaleDateString('en-CA',o).replace('.','')
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const save=(n,head,rows)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([head+'\n'+rows.map(x=>x.join()).join('\n')+'\n'],{type:'text/csv'}));a.download=n+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
 const tot=b=>sum(D.brands[b].forecast),prev=b=>sum(D.brands[b].history.slice(-12)),chg=b=>{const p=(tot(b)/prev(b)-1)*100;return(p>0?'+':'\u2212')+Math.abs(p).toFixed(1)+'%'};
-/* line chart */
+/* line chart: one panel per brand, or one brand large. Grey is past sales, colour is the forecast and its range */
 (()=>{
 const svg=$('line'),box=$('chart'),tip=$('tip'),M=[...D.months,...D.forecastMonths],calm=matchMedia('(prefers-reduced-motion:reduce)');
 const S={};for(const b of ROW){const v=D.brands[b];S[b]=[...v.history,...v.forecast]}
-const F=36,N=48,col=b=>`var(--${b.toLowerCase()})`,lo=(b,i)=>D.brands[b].low[i-F],hi=(b,i)=>D.brands[b].high[i-F];
-let sel=null,peek=null,range='all',at=null,w,h,small,raf,cur=null,shown=0;
+const F=36,N=48,FOOT=24,col=b=>`var(--${b.toLowerCase()})`,lo=(b,i)=>D.brands[b].low[i-F],hi=(b,i)=>D.brands[b].high[i-F];
+let sel=null,peek=null,range='all',at=null,on='Apple',w,h,small,raf,cur=null,shown=0,st={};
 const T0=sum(ROW.map(tot)),P0=sum(ROW.map(prev));
 $('tabs').innerHTML=[null,...ROW].map(b=>{const t=b?tot(b):T0,c=b?chg(b):'\u2212'+Math.abs((T0/P0-1)*100).toFixed(1)+'%';return`<button type="button" data-b="${b||''}" aria-pressed="${!b}"><b>${b||'All'}</b><span class="c">${c}</span><span class="t">${big(t)}</span></button>`}).join('');
-function target(){const s=range==='all'?0:F;let m=0;for(const b of sel?[sel]:ROW)for(let i=s;i<N;i++)m=Math.max(m,sel&&i>=F?hi(b,i):S[b][i],sel&&range==='next'?S[b][i-12]:0);
-  const raw=m/4,p=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=raw);
-  const o={x0:s,top:Math.ceil(m/st)*st,band:sel?1:0,yb:sel&&range==='next'?1:0};for(const b of ROW)o[b]=!sel||sel===b?1:0;return{o,st}}
-const tick=q=>q>=1e6?+(q/1e6).toFixed(2)+'M':+(q/1e3).toFixed(1)+'K';
-const X=i=>L+(i-cur.x0)/(N-1-cur.x0)*(w-L-R),Y=v=>h-30-v/cur.top*(h-54);let L=48,R=88,st;
-const edge=()=>{L=small?40:52;R=small?(sel&&range==='next'?92:74):96};
-function draw(){
-  const pth=(a,o)=>a.map((q,i)=>(i?'L':'M')+X(i+o).toFixed(1)+' '+Y(q).toFixed(1)).join(''),z=Math.max(L,X(F-.5));let o='';
-  o+=`<defs><clipPath id="cl"><rect x="${L-1}" y="0" width="${Math.max(0,(w-L-R+4)*shown)}" height="${h}"/></clipPath></defs><rect x="${z}" y="0" width="${w-R-z+4}" height="${h-30}" fill="var(--zone)"/><text x="${z+10}" y="18">Forecast</text>`;
-  for(let q=0;q<=cur.top*1.001;q+=st)if(Y(q)>=22)o+=`<line x1="${L}" x2="${w-R+4}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(--line)"/><text x="${L-10}" y="${Y(q)+5}" text-anchor="end">${q?tick(q):0}</text>`;
-  M.forEach((m,i)=>{if(X(i)<L-1)return;if(range==='all'?m.endsWith('-01'):(!small||i%2===0))o+=`<text x="${X(i)}" y="${h-6}" text-anchor="middle">${range==='all'?m.slice(0,4):mon(m,{month:'short'})}</text>`});
-  o+='<g clip-path="url(#cl)">';
-  if(sel&&cur.band){const up=[S[sel][F-1],...D.brands[sel].high],dn=[S[sel][F-1],...D.brands[sel].low];o+=`<path d="${pth(up,F-1)}${dn.map((q,i)=>'L'+X(i+F-1).toFixed(1)+' '+Y(q).toFixed(1)).reverse().join('')}Z" fill="${col(sel)}" opacity="${.16*cur.band}"/>`}
-  if(sel&&cur.yb>.01)o+=`<path d="${pth(S[sel].slice(F-12,F),F)}" fill="none" stroke="var(--soft)" stroke-width="2" opacity="${cur.yb}"/>`;
-  for(const b of [...ROW].sort((a,c)=>cur[a]-cur[c])){let a=cur[b];if(a<.01)continue;if(peek&&!sel)a=b===peek?1:.25;const k=`fill="none" stroke="${col(b)}" stroke-width="${sel===b||peek===b?3.5:2.75}" stroke-linejoin="round" opacity="${a}"`;
-    o+=`<path d="${pth(S[b].slice(0,F),0)}" stroke-linecap="round" ${k}/><path d="${pth(S[b].slice(F-1),F-1)}" ${k} stroke-dasharray="8 5"/>`}
+const kd=n=>n<99950?(n/1e3).toFixed(1)+'K':big(n);
+const tick=q=>q>=1e6?+(q/1e6).toFixed(2)+'M':+(q/1e3).toFixed(1)+'K',peak=b=>{const f=D.brands[b].forecast,m=Math.max(...f);return[m,f.indexOf(m)]};
+/* where every panel sits and how tall its scale is */
+function target(){const s=range==='all'?0:F,o={x0:s},n=w<900||h>=345?2:4,gx=small?18:n===4?32:60,gy=small?16:20,pw=(w-gx*(n-1))/n,ph=(h-gy*(4/n-1))/(4/n);
+  ROW.forEach((b,k)=>{let m=0;for(let i=s;i<N;i++)m=Math.max(m,i>=F?hi(b,i):S[b][i],range==='next'?S[b][i-12]:0);
+    const one=sel===b,p=one?{x:0,y:0,w,h,L:small?40:50,R:small?76:104,T:24,head:0,a:1}:{x:(k%n)*(pw+gx),y:Math.floor(k/n)*(ph+gy),w:pw,h:ph,L:small?36:42,R:6,T:small?30:h<470&&n===2?30:38,head:1,a:sel?0:1};
+    const raw=m/(p.h-p.T-FOOT<56?2:p.h<330?3:4),e=10**Math.floor(Math.log10(raw)),q=[1,2,2.5,5,10].map(x=>x*e).find(x=>x>=raw);st[b]=q;p.top=Math.max(Math.ceil(m/q)*q,m*1.02);o[b]=p});return o}
+const X=(c,i)=>c.x+c.L+(i-cur.x0)/(N-1-cur.x0)*(c.w-c.L-c.R),Y=(c,v)=>c.y+c.h-FOOT-v/c.top*(c.h-FOOT-c.T);
+function panel(b){const c=cur[b];if(c.a<.01)return'';const l=c.x+c.L,r=c.x+c.w-c.R,bot=c.y+c.h-FOOT,top=c.y+c.T,k=col(b),next=range==='next',z=X(c,F-.5);
+  const P=(a,o)=>a.map((q,i)=>(i?'L':'M')+X(c,i+o).toFixed(1)+' '+Y(c,q).toFixed(1)).join('');let o=`<g opacity="${c.a*(peek&&!sel&&peek!==b?.3:1)}">`;
+  if(c.head>.01){const[m,i]=peak(b);o+=`<g opacity="${c.head}"><text class="nm" x="${c.x}" y="${c.y+14}">${b}</text>${c.w>250?`<text x="${r}" y="${c.y+14}" text-anchor="end">Forecast peak ${kd(m)}, ${mon(M[F+i],{month:'short'})}</text>`:''}</g>`}
+  for(let q=0;q<=c.top*1.001;q+=st[b])o+=`<line x1="${l}" x2="${r}" y1="${Y(c,q)}" y2="${Y(c,q)}" stroke="var(--line)"${q?'':' style="stroke:var(--track)"'}/><text x="${l-8}" y="${Y(c,q)+4.5}" text-anchor="end">${q?tick(q):0}</text>`;
+  const step=next?(c.w>700?1:c.w>420?2:c.w>250?3:5):0;
+  M.forEach((m,i)=>{if(next?i>=F&&(i-F)%step===0:m.endsWith('-01'))o+=`<text x="${X(c,i)}" y="${bot+18}" text-anchor="middle">${next?mon(m,{month:'short'}):c.w>250?m.slice(0,4):'\u2019'+m.slice(2,4)}</text>`});
+  if(!next&&z>l)o+=`<line x1="${z}" x2="${z}" y1="${top-(c.w>700?20:4)*(1-c.head)-4*c.head}" y2="${bot}" stroke="var(--soft)" stroke-opacity=".45" stroke-dasharray="2 3"/>${c.w>700?`<text x="${z+9}" y="${top-10}">Forecast</text>`:''}`;
+  o+=`<g clip-path="url(#c${b})"><clipPath id="c${b}"><rect x="${l-3}" y="${c.y}" width="${Math.max(0,(r-l+8)*shown)}" height="${c.h}"/></clipPath>`;
+  const s=next?F:F-1,up=next?D.brands[b].high:[S[b][F-1],...D.brands[b].high],dn=next?D.brands[b].low:[S[b][F-1],...D.brands[b].low];
+  o+=`<path d="${P(up,s)}${dn.map((q,i)=>'L'+X(c,i+s).toFixed(1)+' '+Y(c,q).toFixed(1)).reverse().join('')}Z" fill="${k}" opacity=".17"/>`;
+  for(const e of[up,dn])o+=`<path d="${P(e,s)}" fill="none" stroke="${k}" stroke-opacity=".4"/>`;
+  o+=`<path d="${next?P(S[b].slice(F-12,F),F):P(S[b].slice(0,F),0)}" fill="none" stroke="var(--past)" stroke-width="1.5" stroke-linejoin="round"/>`;
+  o+=`<path d="${P(S[b].slice(s),s)}" fill="none" stroke="${k}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if(next)for(let i=F;i<N;i++)o+=`<circle cx="${X(c,i)}" cy="${Y(c,S[b][i])}" r="${c.w>700?3:2}" fill="${k}"/>`;
   o+='</g>';
-  if(shown>.98){const E=(sel?[sel]:ROW).map(b=>({t:b,v:Y(S[b][N-1]),c:col(b)}));if(sel&&range==='next')E.push({t:'Year before',v:Y(S[sel][F-1]),c:'var(--soft)'});
-    E.sort((a,b)=>a.v-b.v).forEach((e,i)=>{e.y=i?Math.max(e.v,E[i-1].y+18):e.v;o+=`<g class="end"><circle cx="${X(N-1)}" cy="${e.v}" r="4.5" fill="${e.c}"/><text x="${X(N-1)+10}" y="${e.y+5}">${e.t}</text></g>`})}
-  if(at!==null){o+=`<line x1="${X(at)}" x2="${X(at)}" y1="24" y2="${h-30}" stroke="var(--soft)"/>`;for(const b of sel?[sel]:ROW)o+=`<circle cx="${X(at)}" cy="${Y(S[b][at])}" r="5.5" fill="${col(b)}" stroke="var(--page)" stroke-width="2"/>`}
-  svg.innerHTML=o}
+  if(sel===b&&shown>.98&&c.head<.02){const E=[{t:`<tspan class="nm">${kd(S[b][N-1])}</tspan>${small?'':' forecast'}`,v:S[b][N-1]},{t:kd(hi(b,N-1))+' high',v:hi(b,N-1)},{t:kd(lo(b,N-1))+' low',v:lo(b,N-1)}];if(next)E.push({t:'Year before',v:S[b][F-1]});
+    E.sort((p,q)=>q.v-p.v).forEach((e,i)=>e.y=i?Math.max(Y(c,e.v),E[i-1].y+17):Y(c,e.v));const over=E.at(-1).y-bot;if(over>0)for(let i=E.length-1,m=bot;i>=0;i--,m-=17)E[i].y=Math.min(E[i].y,m);
+    E.forEach(e=>o+=`<text x="${r+9}" y="${e.y+4.5}">${e.t}</text>`)}
+  if(at!==null){const x=X(c,at),ps=[[S[b][at],k,4]];if(next)ps.push([S[b][at-12],'var(--past)',3]);o+=`<line x1="${x}" x2="${x}" y1="${top}" y2="${bot}" stroke="var(--soft)" stroke-opacity="${on===b||sel?.8:.3}"/>`;for(const[v,f,z]of ps)o+=`<circle cx="${x}" cy="${Y(c,v)}" r="${z}" fill="${at<F?'var(--past)':f}" stroke="var(--page)" stroke-width="1.5"/>`}
+  return o+'</g>'}
+function draw(){svg.innerHTML=[...ROW].sort((a,b)=>cur[a].a-cur[b].a).map(panel).join('')}
 function info(){
-  svg.setAttribute('aria-valuemax',N);const i=at===null?F:at;svg.setAttribute('aria-valuenow',i+1);
-  const name=mon(M[i],{month:'long',year:'numeric'})+(i>=F?' forecast':'');
-  svg.setAttribute('aria-valuetext',name+': '+(sel?[sel]:ROW).map(b=>b+' '+fmt(Math.round(S[b][i]))).join(', '));
+  svg.setAttribute('aria-valuemax',N);const i=at===null?F:at,b=sel||on;svg.setAttribute('aria-valuenow',i+1);
+  const name=mon(M[i],{month:'long',year:'numeric'})+(i>=F?' forecast':''),rg=(b,i)=>kd(lo(b,i))+' to '+kd(hi(b,i));
+  svg.setAttribute('aria-valuetext',name+': '+(sel?[sel]:ROW).map(b=>b+' '+fmt(Math.round(S[b][i]))+(i>=F?', range '+rg(b,i):'')).join('; '));
   if(at===null){tip.hidden=true;return}
-  const row=(n,v,c)=>`<div><span>${c?`<i style="--c:${c}"></i>`:''}${n}</span><span>${v}</span></div>`;let t=`<b>${name}</b>`;
-  if(sel){t+=row(sel,fmt(Math.round(S[sel][at])),col(sel));if(at>=F)t+=row('Range',big(lo(sel,at))+' to '+big(hi(sel,at)));if(at>=12){const p=S[sel][at-12],c=(S[sel][at]/p-1)*100;t+=row('Year before',fmt(Math.round(p)))+row('Change',(c>0?'+':'\u2212')+Math.abs(c).toFixed(1)+'%')}}
-  else t+=ROW.map(b=>row(b,fmt(Math.round(S[b][at])),col(b))).join('')+row('Total',fmt(Math.round(sum(ROW.map(b=>S[b][at])))));
-  tip.innerHTML=t;tip.hidden=false;const x=X(at),tw=tip.offsetWidth;tip.style.transform=`translate(${Math.round(x+18+tw>w?Math.max(0,x-18-tw):x+18)}px,26px)`}
-function move(ms=520){cancelAnimationFrame(raf);const t=target();st=t.st;edge();const from=cur||t.o,t0=performance.now(),s0=shown,dur=calm.matches?0:ms;
-  (function f(n){const k=dur?Math.min(1,Math.max(0,(n-t0)/dur)):1,e=1-(1-k)**4;cur={};for(const q in t.o)cur[q]=from[q]+(t.o[q]-from[q])*e;shown=s0+(1-s0)*e;draw();if(k<1)raf=requestAnimationFrame(f);else info()})(t0)}
-function cap(){const d=sel&&tot(sel)-prev(sel);$('cap').textContent=sel?`${fmt(tot(sel))} ${sel} phones forecast, ${fmt(Math.abs(d))} ${d<0?'fewer':'more'} than the year before. The shaded planning range runs from the likely low to the likely high.`:'Phones sold per month, with the forecast from December 2025 to November 2026. Pick a brand to see its planning range.'}
+  const row=(n,v,c)=>`<div><span>${c?`<i style="--c:${c}"></i>`:''}${n}</span><span>${v}</span></div>`;let t=`<b>${name}</b>`+row(b,fmt(Math.round(S[b][at])),at<F?'var(--past)':col(b));
+  if(at>=F)t+=row('Planning range',rg(b,at));if(at>=12){const p=S[b][at-12],c=(S[b][at]/p-1)*100;t+=row('Year before',fmt(Math.round(p)))+row('Change',(c>0?'+':'\u2212')+Math.abs(c).toFixed(1)+'%')}
+  tip.innerHTML=t;tip.hidden=false;const c=cur[b],x=X(c,at),tw=tip.offsetWidth,th=tip.offsetHeight;let l=x+16+tw>w?x-16-tw:x+16,y=c.y+c.T;
+  if(!sel&&small){l=c.x?w-tw:0;y=c.y?c.y-th-4:c.y+c.h+6}else if(!sel&&c.w<420)l=c.x+c.w+10+tw>w?c.x-tw-10:c.x+c.w+10;
+  tip.style.transform=`translate(${Math.round(Math.max(0,l))}px,${Math.round(Math.max(0,Math.min(y,h-th)))}px)`}
+function move(ms=520){cancelAnimationFrame(raf);const t=target(),from=cur||t,t0=performance.now(),s0=shown,dur=calm.matches?0:ms;
+  (function f(n){const k=dur?Math.min(1,Math.max(0,(n-t0)/dur)):1,e=1-(1-k)**4;const c={x0:from.x0+(t.x0-from.x0)*e};for(const b of ROW){c[b]={};for(const q in t[b])c[b][q]=from[b][q]+(t[b][q]-from[b][q])*e}cur=c;shown=s0+(1-s0)*e;draw();if(k<1)raf=requestAnimationFrame(f);else info()})(t0)}
+function cap(){const d=sel&&tot(sel)-prev(sel);$('cap').textContent=sel?innerWidth<700?`${big(tot(sel))} phones, ${big(Math.abs(d))} ${d<0?'fewer':'more'} than the year before.`:`${fmt(tot(sel))} ${sel} phones forecast, ${fmt(Math.abs(d))} ${d<0?'fewer':'more'} than the year before.`:'Monthly sales. Each brand has its own scale.';
+  $('ck').innerHTML=[[`<path d="M0 6H22" stroke="var(--past)" stroke-width="1.5"/>`,range==='next'?'Year before':'Past sales'],[`<path d="M0 6H22" stroke="${sel?col(sel):'var(--apple)'}" stroke-width="2"/>`,'Forecast'],[`<rect y="1" width="22" height="10" fill="${sel?col(sel):'var(--apple)'}" opacity=".2"/>`,'Planning range']].map(([g,t])=>`<span><svg width="22" height="12" aria-hidden="true">${g}</svg>${t}</span>`).join('')}
 const press=(p,x)=>document.querySelectorAll(p+' button').forEach(b=>b.setAttribute('aria-pressed',b===x));
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.b||null;peek=null;press('#tabs',b);cap();info();move();if(sel)pick(sel)};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.b||null;if(sel)on=sel;peek=null;at=null;press('#tabs',b);cap();info();move();if(sel)pick(sel)};
 $('tabs').onpointerover=e=>{const b=e.target.closest('button');if(e.pointerType==='mouse'&&!sel&&b){peek=b.dataset.b||null;draw()}};
 $('tabs').onpointerleave=()=>{if(peek){peek=null;draw()}};
-$('range').onclick=e=>{const b=e.target.closest('button');if(!b)return;range=b.dataset.r;at=null;press('#range',b);info();move()};
-const set=i=>{i=i===null?null:Math.max(range==='all'?0:F,Math.min(N-1,i));if(i!==at){at=i;draw();info()}};
-svg.onpointermove=svg.onpointerdown=e=>{const x=e.clientX-svg.getBoundingClientRect().left;set(Math.round(cur.x0+(x-L)/(w-L-R)*(N-1-cur.x0)))};
+$('range').onclick=e=>{const b=e.target.closest('button');if(!b)return;range=b.dataset.r;at=null;press('#range',b);cap();info();move()};
+const set=(i,b=on)=>{i=i===null?null:Math.max(range==='all'?0:F,Math.min(N-1,i));if(i!==at||b!==on){at=i;on=b;draw();info()}};
+svg.onpointermove=svg.onpointerdown=e=>{const r=svg.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,b=sel||ROW.find(b=>{const c=cur[b];return x>=c.x-9&&x<=c.x+c.w+16&&y>=c.y-8&&y<=c.y+c.h+13});if(!b)return;const c=cur[b];set(Math.round(cur.x0+(x-c.x-c.L)/(c.w-c.L-c.R)*(N-1-cur.x0)),b)};
 svg.onpointerleave=e=>{if(e.pointerType==='mouse')set(null)};svg.onblur=()=>set(null);
-svg.onkeydown=e=>{const a=at===null?F:at,k={ArrowLeft:a-1,ArrowRight:at===null?F:a+1,Home:0,End:N-1,Escape:null}[e.key];if(k===undefined)return;e.preventDefault();set(k)};
-cap();new ResizeObserver(()=>{if(!box.clientWidth)return;w=box.clientWidth;h=box.clientHeight;small=w<700;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);if(!cur)move(1300);else{cancelAnimationFrame(raf);const t=target();st=t.st;edge();cur=t.o;shown=1;draw();info()}}).observe(box);
+svg.onkeydown=e=>{const a=at===null?F:at,v={ArrowUp:-1,ArrowDown:1}[e.key];if(v){e.preventDefault();if(!sel)set(a,ROW[(ROW.indexOf(on)+v+4)%4]);return}
+  const k={ArrowLeft:a-1,ArrowRight:at===null?F:a+1,Home:0,End:N-1,Escape:null}[e.key];if(k===undefined)return;e.preventDefault();set(k)};
+cap();new ResizeObserver(()=>{if(!box.clientWidth)return;w=box.clientWidth;h=box.clientHeight;small=w<700;cap();svg.setAttribute('viewBox',`0 0 ${w} ${h}`);if(!cur)move(1100);else{cancelAnimationFrame(raf);cur=target();shown=1;draw();info()}}).observe(box);
 })();
 /* scenarios: engine.js runs the published models here in the browser */
 (()=>{
@@ -451,7 +464,7 @@ function draw(){for(const b of order){const v=now[b],o=BASE[b],s=el(b).querySele
   const mx=Math.max(max[b],...v),raw=mx/3,p=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=raw),top=Math.ceil(mx/st)*st,X=i=>G+(i+.5)*cw,Y=q=>h-10-q/top*(h-30),pt=a=>a.map((q,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(q).toFixed(1)).join('');let t='';
   for(let q=0;q<=top*1.001;q+=st)t+=`<line x1="${G}" x2="${w}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(--line)"/><text x="${G-(G<50?5:10)}" y="${Y(q)+4}" text-anchor="end">${q>=1e6?+(q/1e6).toFixed(2)+'M':q?+(q/1e3).toFixed(1)+'K':0}</text>`;
   for(const m of L[b]){const i=num.indexOf(m);t+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(v[i])}" y2="${h}" stroke="${col(b)}" opacity=".45"/>`}
-  t+=`<path d="${pt(o)}${v.map((q,i)=>'L'+X(i).toFixed(1)+' '+Y(q).toFixed(1)).reverse().join('')}Z" fill="${col(b)}" opacity=".16"/><path d="${pt(v)}" fill="none" stroke="${col(b)}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="${pt(o)}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="7 4"/>`;
+  t+=`<path d="${pt(o)}${v.map((q,i)=>'L'+X(i).toFixed(1)+' '+Y(q).toFixed(1)).reverse().join('')}Z" fill="${col(b)}" opacity=".16"/><path d="${pt(v)}" fill="none" stroke="${col(b)}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="${pt(o)}" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
   if(at!==null)t+=`<line x1="${X(at)}" x2="${X(at)}" y1="12" y2="${h-10}" stroke="var(--soft)"/><circle cx="${X(at)}" cy="${Y(v[at])}" r="5" fill="${col(b)}" stroke="var(--page)" stroke-width="2"/>`;
   s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=t}}
 function words(){for(const b of order){const v=cur[b],o=BASE[b],a=sum(v),c=sum(o),d=a-c,e=el(b),m=at!==null&&mon(FM[at],{month:'long',year:'numeric'});e.querySelector('.d').textContent=pc(a,c);
@@ -530,7 +543,7 @@ $('mb').innerHTML=ROW.map(n=>`<button type="button" data-k="${n}">${n}</button>`
 function draw(){const s=$('mg'),w=s.clientWidth;if(!w)return;const h=s.clientHeight,A=M.brands[b].actual,P=cur().pred,G=w<420?40:52,B=h-28,cw=(w-G)/12,mx=Math.max(...A,...P),raw=mx/4,p=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=raw),top=Math.ceil(mx/st)*st,X=i=>G+(i+.5)*cw,Y=q=>B-q/top*(B-12),pt=a=>a.map((q,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(q).toFixed(1)).join('');let t='';
   for(let q=0;q<=top*1.001;q+=st)t+=`<line x1="${G}" x2="${w}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(--line)"/><text x="${G-8}" y="${Y(q)+4}" text-anchor="end">${q>=1e6?+(q/1e6).toFixed(2)+'M':q?+(q/1e3).toFixed(1)+'K':0}</text>`;
   FM.forEach((m,i)=>t+=`<text x="${X(i)}" y="${h-6}" text-anchor="middle">${cw<34?mon(m,{month:'short'})[0]:mon(m,{month:'short'})}</text>`);
-  t+=`<path d="${pt(A)}" fill="none" stroke="${col(b)}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="${pt(P)}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="7 4"/>`;
+  t+=`<path d="${pt(A)}" fill="none" stroke="${col(b)}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="${pt(P)}" fill="none" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
   if(at!==null)t+=`<line x1="${X(at)}" x2="${X(at)}" y1="12" y2="${B}" stroke="var(--soft)"/><circle cx="${X(at)}" cy="${Y(P[at])}" r="4" fill="var(--soft)" stroke="var(--page)" stroke-width="2"/><circle cx="${X(at)}" cy="${Y(A[at])}" r="5" fill="${col(b)}" stroke="var(--page)" stroke-width="2"/>`;
   s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=t}
 function say(){const c=cur(),N=M.brands[b].models.find(m=>m.id==='Seasonal-Naive'),full=at===null?'':mon(FM[at],{month:'long',year:'numeric'});
