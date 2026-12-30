@@ -14,9 +14,9 @@ A forecasting system that predicts monthly 2026 smartphone demand in Canada for 
 
 [![Stock planner page: expected sales and safety stock for each month of 2026](images/dashboard/stock-planner.png)](https://rrraiyan.github.io/Canadian-Smartphone-Demand-Forecasting-for-2026/#planner)
 
-## The new dashboard
+## Interactive dashboard
 
-**Chart update:** every brand now has its own panel and scale, and every forecast shows its planning range, from the likely low to the likely high.
+Every brand has its own panel and scale, and every forecast shows its planning range, from the likely low to the likely high.
 
 There is more to open:
 
@@ -67,9 +67,9 @@ Holdout year, December 2024 to November 2025 (positive bias means the model fore
 
 Google is the fastest-moving brand: its annual units rose from 462,000 to 798,000 and then to 1.22 million over the last three years (December to November), so its history offers the least stable pattern and its holdout error is the highest. Its champion still beats the same-month-last-year forecast by 15%. Samsung's and Apple's champions beat it by 10% and 1%. Motorola's is within 2% of it on the holdout and clearly ahead in cross-validation (18.29% against 24.67% MAPE).
 
-### What's new in this version
+### Validation and reproducibility
 
-This release refines the pipeline. The moving-average features are strictly lagged, a seasonal naive baseline joins as the ninth candidate, cross-validation and holdout scoring follow the same recursive method as the 2026 forecast, and every result reproduces from a committed data snapshot. The champions and forecasts above come from a full retrain with these refinements and replace the earlier release's Gaussian Process selections.
+The moving-average features are strictly lagged, a seasonal naive baseline competes as the ninth candidate, cross-validation and holdout scoring follow the same recursive method as the 2026 forecast, and every result reproduces from a committed data snapshot. The champions and forecasts above come from a full training run with these safeguards in place.
 
 ---
 
